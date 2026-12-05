@@ -1,6 +1,6 @@
 # Heliboard AI landing page
 
-Nuxt 4 + Nuxt UI 4 landing page for Heliboard AI. Fonts (Inter Tight, Inter) are self-hosted by Nuxt Fonts, icons come from Iconify Lucide through Nuxt UI.
+Nuxt 4 + Nuxt UI 4 landing page for Heliboard AI. The Geist font is self-hosted by Nuxt Fonts, icons come from Iconify Lucide through Nuxt UI.
 
 ## Run locally
 
@@ -26,9 +26,9 @@ The page is prerendered, so it runs on Cloudflare Workers static assets or Cloud
 ## Where things are
 
 - `app/pages/index.vue`: all sections, built from Nuxt UI page components (UPageHero, UPageSection, UPageCard, UPageGrid, UTimeline, UForm…)
-- `app/components/HelicopterBoard.vue`: the interactive Helicopter View board. The week grid is the only custom piece (Nuxt UI has no heatmap); the panel, tabs, badges, alert and buttons are Nuxt UI.
+- `app/components/HelicopterView.vue`: the hero app window. The altitude control is a Nuxt UI Stepper (Tabs on phones); the week grid is the only custom piece (Nuxt UI has no heatmap).
 - `app/data/board.ts`: sample board, project and integration data
-- `app/assets/css/main.css`: brand palettes (RAG green, amber, red, AI yellow, night neutrals) and fonts
+- `app/assets/css/main.css`: brand palettes (RAG green, amber, red, AI yellow, ink neutrals) and fonts
 - `app/app.config.ts`: maps the palettes to Nuxt UI colors (primary, secondary = AI yellow, warning, error, neutral)
 - `public/logos/`: integration logos supplied by the team
 

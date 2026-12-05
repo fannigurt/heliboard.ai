@@ -16,10 +16,10 @@ const steps: TimelineItem[] = [
 ]
 
 const timelineUi = {
-  indicator: 'bg-default ring-4 ring-heli-500 text-heli-700 font-bold',
+  indicator: 'bg-default ring-4 ring-heli-500 text-gdeep font-bold',
   separator: 'bg-heli-500',
-  date: 'text-heli-700 font-semibold order-last mt-2.5',
-  title: 'font-display text-xl font-semibold text-highlighted',
+  date: 'text-gdeep font-semibold order-last mt-2.5',
+  title: 'text-xl font-semibold text-highlighted',
   description: 'text-[15px] text-muted mt-2'
 }
 
@@ -64,27 +64,26 @@ const later = [
   ['More connectors', 'based on customer demand']
 ]
 
-const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.05]'
+const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.05] tracking-[-0.025em]'
 </script>
 
 <template>
   <div>
-    <!-- Hero: night cockpit with the live Helicopter View board -->
+    <!-- Hero: headline, one line, then the live Helicopter View app window -->
     <UPageHero
       id="top"
-      class="dark relative overflow-hidden bg-night-950 before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(60%_50%_at_70%_0%,#173a2b_0%,transparent_70%)]"
       description="Heliboard AI reads your project tools, drafts each manager's weekly report, and lays every project on one screen, week by week, colored by how each week really went."
       :links="[
         { label: 'Request early access', to: '#access', size: 'xl' },
-        { label: 'See an AI report', to: '#reports', size: 'xl', color: 'neutral', variant: 'outline' }
+        { label: 'See an AI report', to: '#reports', size: 'xl', variant: 'outline' }
       ]"
       :ui="{
-        container: 'relative py-10 sm:py-14 lg:py-18 gap-10 sm:gap-y-12',
-        wrapper: 'grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:items-end text-left',
+        container: 'py-10 sm:py-16 lg:py-22 gap-8 sm:gap-y-12',
+        wrapper: 'flex flex-wrap items-end justify-between gap-x-10 gap-y-5 text-left',
         header: 'contents',
-        title: 'text-left text-[38px] sm:text-5xl lg:text-[68px] font-bold leading-[1.05] max-w-[14ch] lg:row-span-2',
-        description: 'text-left text-[17px] mt-0 text-muted lg:col-start-2 lg:self-end',
-        footer: 'mt-0 lg:col-start-2',
+        title: 'basis-full text-left text-[40px] sm:text-6xl lg:text-[84px] font-semibold leading-none tracking-[-0.035em] max-w-[13ch]',
+        description: 'mt-0 max-w-[54ch] text-left text-[17px] text-muted',
+        footer: 'mt-0',
         links: 'justify-start gap-3'
       }"
     >
@@ -93,9 +92,9 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
       </template>
 
       <div id="view">
-        <HelicopterBoard />
+        <HelicopterView />
         <p class="mt-3 text-[12.5px] text-muted">
-          Sample data. Click any week to see what the AI found.
+          Sample data for a fictional company. Change altitude to zoom out to the whole portfolio or in to working days, and click any cell to see what the AI found.
         </p>
       </div>
     </UPageHero>
@@ -113,7 +112,7 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
           v-bind="f"
           orientation="vertical"
           class="rounded-none border-t-2 border-highlighted pt-4"
-          :ui="{ leadingIcon: 'size-7 text-heli-700', title: 'font-display text-xl', description: 'text-base mt-2' }"
+          :ui="{ leadingIcon: 'size-7 text-gdeep', title: 'text-xl', description: 'text-base mt-2' }"
         />
       </template>
     </UPageSection>
@@ -181,7 +180,7 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
           <img :src="logo.src" :alt="logo.alt" :title="logo.alt" class="object-contain" :class="logo.class ?? 'max-h-9 max-w-[78%]'" loading="lazy">
         </UCard>
         <UCard role="listitem" :ui="{ root: 'bg-muted rounded-xl', body: 'flex h-18 items-center justify-center gap-2 p-3 sm:p-3 text-center text-[13px] font-medium text-muted' }">
-          <UIcon name="i-lucide-plug" class="size-4 shrink-0 text-heli-700" />
+          <UIcon name="i-lucide-plug" class="size-4 shrink-0 text-gdeep" />
           REST API, n8n, Make, Zapier
         </UCard>
       </div>
@@ -192,7 +191,7 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
       id="security"
       title="Enterprise security from the first sign-up"
       description="Companies can bring Heliboard under their own security umbrella: their identity provider, their policies, their domain."
-      class="dark bg-night-950"
+      class="bg-muted"
       :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]' }"
     >
       <UPageGrid>
@@ -202,12 +201,12 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
           :icon="s.icon"
           :title="s.title"
           :description="s.description"
-          variant="subtle"
-          :ui="{ root: 'rounded-2xl', leadingIcon: 'size-7 text-heli-500', title: 'font-display text-xl', description: 'text-[15px]' }"
+          variant="outline"
+          :ui="{ root: 'rounded-2xl bg-default', leadingIcon: 'size-7 text-gdeep', title: 'text-xl', description: 'text-[15px]' }"
         >
           <template v-if="s.slot === 'domain'" #description>
-            Move from <code class="rounded border border-night-800 bg-night-950 px-1.5 py-0.5 text-[13px]">heliboard.ai/hexlab</code>
-            to <code class="rounded border border-night-800 bg-night-950 px-1.5 py-0.5 text-[13px] break-all">reporting.hexlab.com</code>,
+            Move from <code class="rounded border border-default bg-muted px-1.5 py-0.5 text-[13px]">heliboard.ai/hexlab</code>
+            to <code class="rounded border border-default bg-muted px-1.5 py-0.5 text-[13px] break-all">reporting.hexlab.com</code>,
             so corporate network policies cover it.
           </template>
         </UPageCard>
@@ -222,7 +221,7 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
       :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]' }"
     >
       <div class="grid gap-4 md:grid-cols-2">
-        <UPageCard title="Core product" :ui="{ root: 'rounded-2xl', container: 'p-5 sm:p-6', title: 'font-display text-xl flex items-center gap-2.5' }">
+        <UPageCard title="Core product" :ui="{ root: 'rounded-2xl', container: 'p-5 sm:p-6', title: 'text-xl flex items-center gap-2.5' }">
           <template #title>
             <UBadge color="success" variant="subtle" label="MVP" />Core product
           </template>
@@ -232,7 +231,7 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
             </li>
           </ol>
         </UPageCard>
-        <UPageCard variant="soft" title="After MVP" :ui="{ root: 'rounded-2xl ring ring-default', container: 'p-5 sm:p-6', title: 'font-display text-xl flex items-center gap-2.5' }">
+        <UPageCard variant="soft" title="After MVP" :ui="{ root: 'rounded-2xl ring ring-default', container: 'p-5 sm:p-6', title: 'text-xl flex items-center gap-2.5' }">
           <template #title>
             <UBadge color="info" variant="subtle" label="Next" />After MVP
           </template>
@@ -251,10 +250,12 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.0
       title="Get Heliboard AI for your project office"
       description="We are onboarding a small group of pilot companies for the MVP. Tell us about your team and we will be in touch."
       orientation="horizontal"
-      class="bg-heli-500"
-      :ui="{ container: 'lg:py-24 lg:items-center', title: `${sectionTitle} text-heli-950`, description: 'text-[17px] text-[#0d3a22]' }"
+      class="border-t border-default bg-muted"
+      :ui="{ container: 'lg:py-24 lg:items-center', title: sectionTitle, description: 'text-[17px]' }"
     >
-      <AccessForm />
+      <UCard :ui="{ root: 'rounded-2xl', body: 'p-5 sm:p-[22px]' }">
+        <AccessForm />
+      </UCard>
     </UPageSection>
   </div>
 </template>

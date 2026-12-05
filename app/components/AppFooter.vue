@@ -1,7 +1,7 @@
 <template>
-  <UFooter class="dark bg-night-950 text-sm" :ui="{ root: 'border-t border-night-800' }">
+  <UFooter class="text-sm" :ui="{ root: 'border-t border-default' }">
     <template #left>
-      <span class="font-display text-[19px] font-bold tracking-tight text-highlighted">Heliboard<span class="text-heli-500">AI</span></span>
+      <BrandLogo />
     </template>
     <p class="text-muted">
       heliboard.ai · Project reporting with a view from above

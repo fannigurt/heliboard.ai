@@ -17,7 +17,7 @@ export default defineNuxtConfig({
     }
   },
 
-  // Nuxt UI uses the light theme by default for this page; night bands opt in with the `dark` class.
+  // The page is designed light-first: white ground, near-black ink.
   colorMode: {
     preference: 'light',
     fallback: 'light'
@@ -26,9 +26,21 @@ export default defineNuxtConfig({
   // Nuxt Fonts (installed by Nuxt UI) downloads and self-hosts these at build time.
   fonts: {
     families: [
-      { name: 'Inter', weights: [400, 500, 600], global: true },
-      { name: 'Inter Tight', weights: [500, 600, 700], global: true }
+      { name: 'Geist', weights: [400, 500, 600, 700], global: true }
     ]
+  },
+
+  // Bundle every icon the page uses, so the static site never asks the Iconify API at runtime.
+  icon: {
+    clientBundle: {
+      scan: true,
+      icons: [
+        'lucide:check', 'lucide:circle-check', 'lucide:eye', 'lucide:globe', 'lucide:history', 'lucide:lock',
+        'lucide:plug', 'lucide:presentation', 'lucide:scroll-text', 'lucide:shield-check', 'lucide:smartphone',
+        'lucide:sparkles', 'lucide:triangle-alert', 'lucide:users', 'lucide:menu', 'lucide:x', 'lucide:chevron-down'
+      ],
+      sizeLimitKb: 256
+    }
   },
 
   // The landing page is fully static, so it is prerendered.

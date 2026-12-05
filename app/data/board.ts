@@ -38,7 +38,7 @@ export const boardProjects: BoardProject[] = [
       { name: 'Back-end programming, core', start: 9, end: 51, marks: { 20: 'a', 21: 'n', 33: 'n', 44: 'a', 45: 'g' } },
       { name: 'Requirements spec #23', start: 1, end: 46, marks: { 17: 'r', 18: 'r', 36: 'a', 37: 'a', 38: 'a', 39: 'a', 40: 'g' } },
       { name: 'External audit by CONM LLC', start: 1, end: 47, marks: { 12: 'a', 30: 'n' } },
-      { name: 'Mobile design prototype', start: 22, end: 52, marks: { 26: 'g', 27: 'g', 28: 'n', 29: 'n', 30: 'g', 47: 'a', 48: 'a', 49: 'r' } }
+      { name: 'Mobile design prototype', start: 22, end: 52, marks: { 28: 'n', 29: 'n', 47: 'a', 48: 'a', 49: 'r' } }
     ]
   },
   {
@@ -73,8 +73,26 @@ export const boardNotes: Record<string, { text: string, actions: string[] }> = {
   'Core banking API|25': {
     text: 'Vendor sandbox was unavailable for 6 days. Two integration tasks are blocked.',
     actions: ['Escalate to vendor manager', 'AI: estimate schedule impact']
+  },
+  'Buldozer CRM|49': {
+    text: 'Red for 3 weeks running. At the current pace the December 18 go-live slips by about 5 weeks.',
+    actions: ['AI: draft recovery plan', 'Create meeting with the project owner', 'AI: predict negative impact']
+  },
+  'Finance Dispatch|49': {
+    text: 'Five of the last six weeks reported blockers, all tied to one integration partner.',
+    actions: ['AI: possible ways to repair', 'Open reports history']
   }
 }
+
+/** Portfolio altitude: one row per project */
+export const portfolioRows: (BoardRow & { color: string })[] = [
+  { name: 'Payment System Implementation', color: '#ff8a3d', start: 1, end: 52, marks: { 17: 'r', 18: 'r', 20: 'a', 36: 'a', 37: 'a', 38: 'a', 39: 'a', 47: 'a', 48: 'a', 49: 'r' } },
+  { name: 'Atica Banking App', color: '#4fd38b', start: 1, end: 52, marks: { 6: 'a', 24: 'a', 25: 'r', 26: 'a', 31: 'a', 43: 'a', 44: 'a' } },
+  { name: 'Leaf CRM', color: '#7fb3ff', start: 3, end: 41, marks: { 15: 'a', 29: 'n' } },
+  { name: 'Finance Dispatch', color: '#c9a7ff', start: 8, end: 52, marks: { 22: 'a', 30: 'a', 31: 'a', 40: 'a', 41: 'n', 44: 'a', 45: 'a', 46: 'a', 48: 'a', 49: 'a' } },
+  { name: 'Buldozer CRM', color: '#ff9a9d', start: 1, end: 51, marks: { 14: 'a', 26: 'a', 27: 'a', 35: 'n', 38: 'a', 39: 'a', 42: 'r', 43: 'a', 44: 'r', 45: 'r', 46: 'a', 47: 'r', 48: 'r', 49: 'r' } },
+  { name: 'Aviasales App', color: '#ffc533', start: 12, end: 52, marks: { 19: 'a', 27: 'a', 28: 'a', 33: 'a', 38: 'a', 39: 'r', 43: 'a', 46: 'r', 47: 'a', 48: 'a', 49: 'r' } }
+]
 
 export const stateLabel: Record<CellState, string> = {
   g: 'Good week',

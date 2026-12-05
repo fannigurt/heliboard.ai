@@ -33,19 +33,19 @@ function onSubmit(event: FormSubmitEvent<State>) {
 <template>
   <UForm :state="state" :validate="validate" class="flex flex-col gap-3" @submit="onSubmit">
     <div class="grid gap-3 sm:grid-cols-2">
-      <UFormField label="Name" name="name" required :ui="{ label: 'text-heli-950 font-semibold', error: 'text-rag-red-800' }">
-        <UInput v-model="state.name" autocomplete="name" size="xl" class="w-full" :ui="{ base: 'bg-white text-[#0e1712] ring-heli-700' }" />
+      <UFormField label="Name" name="name" required :ui="{ label: 'font-semibold' }">
+        <UInput v-model="state.name" autocomplete="name" size="xl" class="w-full" />
       </UFormField>
-      <UFormField label="Work email" name="email" required :ui="{ label: 'text-heli-950 font-semibold', error: 'text-rag-red-800' }">
-        <UInput v-model="state.email" type="email" autocomplete="email" size="xl" class="w-full" :ui="{ base: 'bg-white text-[#0e1712] ring-heli-700' }" />
+      <UFormField label="Work email" name="email" required :ui="{ label: 'font-semibold' }">
+        <UInput v-model="state.email" type="email" autocomplete="email" size="xl" class="w-full" />
       </UFormField>
     </div>
     <div class="grid gap-3 sm:grid-cols-2">
-      <UFormField label="Company" name="company" :ui="{ label: 'text-heli-950 font-semibold' }">
-        <UInput v-model="state.company" autocomplete="organization" size="xl" class="w-full" :ui="{ base: 'bg-white text-[#0e1712] ring-heli-700' }" />
+      <UFormField label="Company" name="company" :ui="{ label: 'font-semibold' }">
+        <UInput v-model="state.company" autocomplete="organization" size="xl" class="w-full" />
       </UFormField>
-      <UFormField label="Active projects" name="projects" :ui="{ label: 'text-heli-950 font-semibold' }">
-        <USelect v-model="state.projects" :items="projectOptions" size="xl" class="w-full" :ui="{ base: 'bg-white text-[#0e1712] ring-heli-700' }" />
+      <UFormField label="Active projects" name="projects" :ui="{ label: 'font-semibold' }">
+        <USelect v-model="state.projects" :items="projectOptions" size="xl" class="w-full" />
       </UFormField>
     </div>
     <UButton
@@ -53,8 +53,6 @@ function onSubmit(event: FormSubmitEvent<State>) {
       label="Request early access"
       size="xl"
       block
-      color="neutral"
-      class="bg-heli-950 text-white hover:bg-[#163126]"
     />
   </UForm>
 </template>

@@ -12,7 +12,7 @@ const strip = computed(() => [...props.project.strip])
   <UPageCard
     :title="project.name"
     :description="project.description"
-    :ui="{ root: 'rounded-2xl', container: 'p-4.5 sm:p-5 gap-y-3', title: 'text-lg font-display', description: 'text-sm' }"
+    :ui="{ root: 'rounded-2xl', container: 'p-4.5 sm:p-5 gap-y-3', title: 'text-lg', description: 'text-sm' }"
   >
     <template #leading>
       <div class="flex w-full items-center justify-between">

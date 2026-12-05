@@ -2,8 +2,8 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Inter Tight', 'Inter', sans-serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-display: 'Geist', system-ui, sans-serif;
 
   /* RAG green, the lead color: #2fbf71 */
   --color-heli-50: #ecfbf2;
@@ -57,38 +57,37 @@
   --color-rag-red-900: #401b1c;
   --color-rag-red-950: #2a0f10;
 
-  /* Green-tinted neutrals: white sections above, night cockpit below */
-  --color-night-50: #f3f7f4;
-  --color-night-100: #e2e8e4;
-  --color-night-200: #c9d4ce;
-  --color-night-300: #a2b3a9;
-  --color-night-400: #7f968a;
-  --color-night-500: #5b7a69;
-  --color-night-600: #4b5a52;
-  --color-night-700: #35503f;
-  --color-night-800: #21392e;
-  --color-night-900: #11261d;
-  --color-night-950: #0b1a14;
+  /* Neutral ink scale: white ground, near-black type */
+  --color-ink-50: #f5f6f5;
+  --color-ink-100: #eceeed;
+  --color-ink-200: #e6e8e7;
+  --color-ink-300: #c3cbc6;
+  --color-ink-400: #8e9591;
+  --color-ink-500: #6b716e;
+  --color-ink-600: #5a605d;
+  --color-ink-700: #414a46;
+  --color-ink-800: #262a28;
+  --color-ink-900: #151817;
+  --color-ink-950: #0c0d0d;
+
+  /* Deep green for icons and positive text on white */
+  --color-gdeep: #13804a;
+  /* "No report" cell and selected-cell outline */
+  --color-noreport: #c3cbc6;
+  --color-selected: #c98a00;
 }
 
 :root {
-  --ui-text: var(--color-night-950);
-  --ui-text-highlighted: #0e1712;
-}
-
-/* Night cockpit bands (header, hero, security, footer) use the `dark` class */
-.dark {
-  --ui-bg: var(--color-night-950);
-  --ui-bg-muted: var(--color-night-900);
-  --ui-bg-elevated: var(--color-night-900);
-  --ui-bg-accented: var(--color-night-800);
-  --ui-border: var(--color-night-800);
-  --ui-border-muted: var(--color-night-800);
-  --ui-border-accented: var(--color-night-700);
-  --ui-text: #cfe0d6;
-  --ui-text-muted: #9db5a8;
-  --ui-text-toned: #b4c7bc;
-  --ui-text-highlighted: #e9f3ee;
+  --ui-text: var(--color-ink-950);
+  --ui-text-highlighted: var(--color-ink-950);
+  --ui-text-toned: var(--color-ink-700);
+  --ui-text-muted: var(--color-ink-600);
+  --ui-text-dimmed: var(--color-ink-500);
+  --ui-bg-muted: var(--color-ink-50);
+  --ui-bg-inverted: var(--color-ink-950);
+  --ui-border: var(--color-ink-200);
+  --ui-border-muted: var(--color-ink-200);
+  --ui-border-accented: var(--color-ink-300);
 }
 
 html {
@@ -98,7 +97,8 @@ html {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -109,5 +109,5 @@ h1, h2, h3, h4 {
 }
 
 @keyframes cell-pulse {
-  50% { box-shadow: 0 0 0 4px rgb(233 243 238 / 0.35); }
+  50% { box-shadow: 0 0 0 3px rgb(12 13 13 / 0.18); }
 }

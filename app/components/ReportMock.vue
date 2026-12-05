@@ -32,7 +32,7 @@ function redraft() {
           name="Payment System Implementation"
           description="Alex Smith · Hexlab"
           :avatar="{ text: 'P', style: { background: '#ff8a3d' }, ui: { root: 'rounded-md', fallback: 'text-heli-950 font-bold' } }"
-          :ui="{ name: 'font-display text-[17px] font-semibold text-highlighted' }"
+          :ui="{ name: 'text-[17px] font-semibold text-highlighted' }"
         />
         <div class="flex flex-wrap gap-2 sm:ms-auto">
           <div v-for="k in kpis" :key="k.label" class="rounded-lg border border-dashed border-default px-2.5 py-1.5 text-xs text-muted">
@@ -45,7 +45,7 @@ function redraft() {
     <div class="flex flex-wrap items-center gap-2.5 p-4 sm:px-5">
       <div class="rounded-lg border border-default px-3 py-2 text-sm">
         <small class="block text-[11.5px] text-muted">RAG status</small>
-        <span class="font-semibold text-heli-700">On track</span>
+        <span class="font-semibold text-gdeep">On track</span>
       </div>
       <div class="rounded-lg border border-default px-3 py-2 text-sm">
         <small class="block text-[11.5px] text-muted">Reporting week</small>

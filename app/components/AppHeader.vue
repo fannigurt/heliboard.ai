@@ -12,12 +12,9 @@ const items: NavigationMenuItem[] = [
 </script>
 
 <template>
-  <UHeader class="dark" to="#top" :ui="{ root: 'bg-night-950/95 border-night-800', container: 'max-w-none' }">
+  <UHeader to="#top" :ui="{ root: 'bg-default/90 backdrop-blur-md', container: 'max-w-none' }">
     <template #title>
-      <span class="flex items-center gap-2.5 font-display text-[19px] font-bold tracking-tight text-highlighted" aria-label="Heliboard AI home">
-        <img src="/logo-mark.svg" alt="" width="30" height="30">
-        <span>Heliboard<span class="text-heli-500">AI</span></span>
-      </span>
+      <BrandLogo aria-label="heliboard.ai home" />
     </template>
 
     <UNavigationMenu :items="items" variant="link" color="neutral" :highlight="false" />

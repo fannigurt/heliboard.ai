@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', sans-serif;
+
+  /* RAG green, the lead color: #2fbf71 */
+  --color-heli-50: #ecfbf2;
+  --color-heli-100: #d2f5e1;
+  --color-heli-200: #a8eac6;
+  --color-heli-300: #72d9a3;
+  --color-heli-400: #45d184;
+  --color-heli-500: #2fbf71;
+  --color-heli-600: #1f9a59;
+  --color-heli-700: #137a45;
+  --color-heli-800: #1a613d;
+  --color-heli-900: #164f33;
+  --color-heli-950: #06140c;
+
+  /* AI actions yellow: #ffc533 */
+  --color-ai-50: #fffbeb;
+  --color-ai-100: #fff4cf;
+  --color-ai-200: #ffe688;
+  --color-ai-300: #ffd35f;
+  --color-ai-400: #ffc533;
+  --color-ai-500: #ffc533;
+  --color-ai-600: #e0a000;
+  --color-ai-700: #7a5600;
+  --color-ai-800: #5c4100;
+  --color-ai-900: #3a3011;
+  --color-ai-950: #2a1d00;
+
+  /* RAG amber: #f5a524 */
+  --color-rag-amber-50: #fff8eb;
+  --color-rag-amber-100: #fff1d9;
+  --color-rag-amber-200: #fcd78b;
+  --color-rag-amber-300: #ffc66b;
+  --color-rag-amber-400: #f8ad36;
+  --color-rag-amber-500: #f5a524;
+  --color-rag-amber-600: #d9800e;
+  --color-rag-amber-700: #8a5300;
+  --color-rag-amber-800: #6b4012;
+  --color-rag-amber-900: #3d2f12;
+  --color-rag-amber-950: #2e2610;
+
+  /* RAG red: #e5484d */
+  --color-rag-red-50: #fef2f2;
+  --color-rag-red-100: #fde6e7;
+  --color-rag-red-200: #fccbcd;
+  --color-rag-red-300: #ff9a9d;
+  --color-rag-red-400: #f27478;
+  --color-rag-red-500: #e5484d;
+  --color-rag-red-600: #d12f35;
+  --color-rag-red-700: #a3242a;
+  --color-rag-red-800: #922125;
+  --color-rag-red-900: #401b1c;
+  --color-rag-red-950: #2a0f10;
+
+  /* Green-tinted neutrals: white sections above, night cockpit below */
+  --color-night-50: #f3f7f4;
+  --color-night-100: #e2e8e4;
+  --color-night-200: #c9d4ce;
+  --color-night-300: #a2b3a9;
+  --color-night-400: #7f968a;
+  --color-night-500: #5b7a69;
+  --color-night-600: #4b5a52;
+  --color-night-700: #35503f;
+  --color-night-800: #21392e;
+  --color-night-900: #11261d;
+  --color-night-950: #0b1a14;
+}
+
+:root {
+  --ui-text: var(--color-night-950);
+  --ui-text-highlighted: #0e1712;
+}
+
+/* Night cockpit bands (header, hero, security, footer) use the `dark` class */
+.dark {
+  --ui-bg: var(--color-night-950);
+  --ui-bg-muted: var(--color-night-900);
+  --ui-bg-elevated: var(--color-night-900);
+  --ui-bg-accented: var(--color-night-800);
+  --ui-border: var(--color-night-800);
+  --ui-border-muted: var(--color-night-800);
+  --ui-border-accented: var(--color-night-700);
+  --ui-text: #cfe0d6;
+  --ui-text-muted: #9db5a8;
+  --ui-text-toned: #b4c7bc;
+  --ui-text-highlighted: #e9f3ee;
+}
+
+html {
+  scroll-padding-top: 72px;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell-now {
+    animation: cell-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes cell-pulse {
+  50% { box-shadow: 0 0 0 4px rgb(233 243 238 / 0.35); }
+}

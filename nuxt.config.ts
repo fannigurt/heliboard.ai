@@ -39,7 +39,8 @@ export default defineNuxtConfig({
         'lucide:plug', 'lucide:presentation', 'lucide:scroll-text', 'lucide:shield-check', 'lucide:smartphone',
         'lucide:sparkles', 'lucide:triangle-alert', 'lucide:users', 'lucide:menu', 'lucide:x', 'lucide:chevron-down',
         'lucide:pencil-ruler', 'lucide:code', 'lucide:shield-alert', 'lucide:rocket', 'lucide:list-checks', 'lucide:calendar-range',
-        'lucide:badge-check', 'lucide:store', 'lucide:building', 'lucide:building-2', 'lucide:folder-kanban'
+        'lucide:badge-check', 'lucide:store', 'lucide:building', 'lucide:building-2', 'lucide:folder-kanban', 'lucide:zoom-in', 'lucide:clock-alert', 'lucide:circle-alert',
+        'lucide:circle-dashed', 'lucide:mic', 'lucide:arrow-right'
       ],
       sizeLimitKb: 256
     }

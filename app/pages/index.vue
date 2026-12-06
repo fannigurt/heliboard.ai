@@ -3,26 +3,51 @@ import type { PageFeatureProps, TimelineItem } from '@nuxt/ui'
 import { integrationGroups } from '~/data/board'
 import { departments, quarterLoad } from '~/data/teams'
 
-const missed: TimelineItem[] = [
-  { value: 1, icon: 'i-lucide-pencil-ruler', date: 'January · Design', title: 'The architect should review the data model', description: 'Nobody books the review. The build is a quarter away, so it can wait.' },
-  { value: 2, icon: 'i-lucide-code', date: 'April · Build', title: 'The architect is free in June', description: 'Development waits two months, or goes ahead without a review and pays for it later.' },
-  { value: 3, icon: 'i-lucide-shield-alert', date: 'August · Security review', title: 'Security hears about it two weeks before release', description: 'Three other projects are already in the queue. The release date moves.' },
-  { value: 4, icon: 'i-lucide-rocket', date: 'October · Launch', title: 'Support has never seen the feature', description: 'Legal is still reading the terms. The first month goes to catching up instead of selling.' }
+const miniCell: Record<string, string> = { g: 'bg-heli-500', a: 'bg-rag-amber-500', r: 'bg-rag-red-500', p: 'shadow-[inset_0_0_0_1px_var(--color-noreport)]' }
+const strip = (x: string) => x.split('')
+
+const sizeTabs = [
+  {
+    label: 'Small companies', badge: '10 to 50 people', icon: 'i-lucide-store',
+    pain: 'Legal and security are often outside firms, and one person covers several roles. Launches slip because nobody booked the lawyer or the support handover in time.',
+    gain: 'Stage playbooks with reminders, like "book the legal review four weeks before launch".',
+    stats: [['8', 'projects'], ['4', 'teams'], ['3', 'tools']],
+    rows: [
+      { name: 'Outside legal', cells: strip('ppppggaaapppp'.slice(0, 12)) },
+      { name: 'Support', cells: strip('pppppppgggaa') },
+      { name: 'Security firm', cells: strip('ggggpppppppp') }
+    ]
+  },
+  {
+    label: 'Medium companies', badge: '50 to 500 people', icon: 'i-lucide-building',
+    pain: 'Departments are forming and planning lives in spreadsheets. Shared specialists such as architects and security engineers get double-booked.',
+    gain: 'One team forecast across all your tools, with quarterly planning and requests to other teams.',
+    stats: [['45', 'projects'], ['9', 'departments'], ['7', 'tools']],
+    rows: [
+      { name: 'Architecture', cells: strip('ggaaarrrgggp') },
+      { name: 'Security', cells: strip('gggggaaagggg') },
+      { name: 'Integration', cells: strip('aaaggggppggg') },
+      { name: 'Support', cells: strip('ppggggaaaagg') }
+    ]
+  },
+  {
+    label: 'Large companies', badge: '500+ people', icon: 'i-lucide-building-2',
+    pain: 'Hundreds of projects across Jira, ServiceNow, Salesforce and Zendesk. Each department sees only its own tool, and dependencies surface late in steering meetings.',
+    gain: 'A layer on top of the tools you already have, with readiness checks and an AI brief for every department lead.',
+    stats: [['320', 'projects'], ['28', 'departments'], ['14', 'tools']],
+    rows: [
+      { name: 'Enterprise arch.', cells: strip('aaarrrraaagg') },
+      { name: 'Security', cells: strip('ggaaaaarrraa') },
+      { name: 'Legal', cells: strip('gggggaaagggg') },
+      { name: 'Integration', cells: strip('rrraaaggggaa') },
+      { name: 'Support L2', cells: strip('ggggggaaarrr') }
+    ]
+  }
 ]
 
-const forecast: PageFeatureProps[] = [
-  { icon: 'i-lucide-list-checks', title: 'Stage playbooks', description: 'Each project stage lists the teams it needs. Design calls architecture, build calls security and platform, pre-launch calls legal, support and sales. Start from templates and adjust them to how your company works.' },
-  { icon: 'i-lucide-calendar-range', title: 'Team forecast', description: 'Heliboard places every project\'s stages on the calendar and adds up what each department will be asked for, week by week. Over-booked weeks turn amber and red a quarter before they arrive.' },
-  { icon: 'i-lucide-badge-check', title: 'Readiness checks', description: 'Before a project reaches a stage, each team it needs confirms it is ready: support trained, terms reviewed, security signed off. A missing check shows on the project\'s future weeks.' }
-]
-
-const sizes = [
-  { icon: 'i-lucide-store', title: 'Small companies', badge: '10 to 50 people', pain: 'Legal and security are often outside firms, and one person covers several roles. Launches slip because nobody booked the lawyer or the support handover in time.', gain: 'Stage playbooks with reminders, like "book the legal review four weeks before launch".' },
-  { icon: 'i-lucide-building', title: 'Medium companies', badge: '50 to 500 people', pain: 'Departments are forming and planning lives in spreadsheets. Shared specialists such as architects and security engineers get double-booked.', gain: 'One team forecast across all your tools, with quarterly planning and requests to other teams.' },
-  { icon: 'i-lucide-building-2', title: 'Large companies', badge: '500+ people', pain: 'Hundreds of projects across Jira, ServiceNow, Salesforce and Zendesk. Each department sees only its own tool, and dependencies surface late in steering meetings.', gain: 'A layer on top of the tools you already have, with readiness checks and an AI brief for every department lead.' }
-]
-
-const quarterColor = { g: 'success', a: 'warning', r: 'error', p: 'neutral', n: 'neutral', e: 'neutral' } as const
+const heatClass: Record<string, string> = {
+  g: 'bg-heli-100 text-heli-800', a: 'bg-rag-amber-100 text-rag-amber-700', r: 'bg-rag-red-500 text-white', p: 'bg-elevated text-dimmed', n: '', e: ''
+}
 const departmentCards = departments.map(d => ({ ...d, quarters: quarterLoad(d) }))
 
 const trust: PageFeatureProps[] = [
@@ -39,23 +64,16 @@ const steps: TimelineItem[] = [
   { value: 5, avatar: { text: '5' }, date: 'A quarter ahead', title: 'Every team sees what is coming', description: 'What each report says a project will need next flows into the team forecast, so department leads see their requests before they arrive.' }
 ]
 
-const timelineUi = {
-  indicator: 'bg-default ring-4 ring-heli-500 text-gdeep font-bold',
-  separator: 'bg-heli-500',
-  date: 'text-gdeep font-semibold order-last mt-2.5',
-  title: 'text-xl font-semibold text-highlighted',
-  description: 'text-[15px] text-muted mt-2'
-}
-
-const missedUi = {
-  ...timelineUi,
-  indicator: 'bg-default ring-4 ring-rag-red-500 text-rag-red-600',
-  separator: 'bg-rag-red-200',
-  date: 'text-rag-red-600 font-semibold order-last mt-2.5'
+const rhythmUi = {
+  indicator: 'bg-default ring-2 ring-heli-500 text-gdeep font-bold',
+  separator: 'bg-heli-300',
+  date: 'text-gdeep text-[12.5px] font-semibold',
+  title: 'text-[16px] font-semibold text-highlighted',
+  description: 'text-[14.5px] text-muted mt-1'
 }
 
 const reportTicks: PageFeatureProps[] = [
-  { icon: 'i-lucide-circle-check', description: 'RAG status, summary, key updates, achievements, risks and next week\'s plan, each drafted by AI with links to the tasks, issues and emails behind it.' },
+  { icon: 'i-lucide-circle-check', description: 'RAG status, summary, achievements, risks, needs from other teams and next week\'s plan, each drafted by AI with links to the tasks, issues and emails behind it.' },
   { icon: 'i-lucide-circle-check', description: 'Last week\'s plan sits next to this week\'s results, so progress is checked against what was promised.' },
   { icon: 'i-lucide-circle-check', description: 'Every report ends with what the project needs from other teams next, for example a security review in April and support training in June. Heliboard adds it to the team forecast.' },
   { icon: 'i-lucide-circle-check', description: 'One click turns the report into a board-ready slide, or adds it to the all-projects report.' }
@@ -70,12 +88,12 @@ const integrationTicks: PageFeatureProps[] = [
 ]
 
 const security = [
-  { icon: 'i-lucide-lock', title: 'Single sign-on', description: 'Okta, Microsoft, Google, or open-source Keycloak. Employees sign in with the corporate account they already have.' },
-  { icon: 'i-lucide-smartphone', title: 'Two-factor policies', description: 'Admins can require 2FA for everyone or for chosen groups. Email verification by code or link stops unauthorized sign-ups.' },
-  { icon: 'i-lucide-users', title: 'Teams and roles', description: 'Company, team and personal profiles. Clear rules on who sees which projects, reports and history.' },
-  { icon: 'i-lucide-globe', title: 'Your own domain', slot: 'domain' },
-  { icon: 'i-lucide-shield-check', title: 'Your brand', description: 'Logo, colors, fonts and design rules, so Heliboard feels like a native part of the company\'s daily work.' },
-  { icon: 'i-lucide-scroll-text', title: 'Full audit trail', description: 'Every report, edit and setting change is recorded with who and when, for complete traceability.' }
+  { icon: 'i-lucide-lock', title: 'Single sign-on', short: 'Okta, Microsoft, Google or Keycloak', description: 'Okta, Microsoft, Google, or open-source Keycloak. Employees sign in with the corporate account they already have.' },
+  { icon: 'i-lucide-smartphone', title: 'Two-factor policies', short: 'For everyone or chosen groups', description: 'Admins can require 2FA for everyone or for chosen groups. Email verification by code or link stops unauthorized sign-ups.' },
+  { icon: 'i-lucide-users', title: 'Teams and roles', short: 'Clear rules on who sees what', description: 'Company, team and personal profiles. Clear rules on who sees which projects, reports and history.' },
+  { icon: 'i-lucide-globe', title: 'Your own domain', short: 'reporting.yourcompany.com' },
+  { icon: 'i-lucide-shield-check', title: 'Your brand', short: 'Logo, colors and fonts', description: 'Logo, colors, fonts and design rules, so Heliboard feels like a native part of the company\'s daily work.' },
+  { icon: 'i-lucide-scroll-text', title: 'Full audit trail', short: 'Every change, with who and when', description: 'Every report, edit and setting change is recorded with who and when, for complete traceability.' }
 ]
 
 const mvp = [
@@ -138,60 +156,107 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-
     <UPageSection
       id="problem"
       title="The architect was needed in March. Nobody asked until June."
-      description="Every project leans on teams outside it: architecture, security, legal, integration, support. Those teams hear about the work when it lands on them, not when it was first planned. Here is one project, one year."
+      description="Every project leans on teams outside it. Those teams hear about the work when it lands on them, not when it was first planned. Here is one project's year, and the same year with Heliboard."
       :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle} max-w-[22ch]`, description: 'text-left text-[17px] max-w-[62ch]' }"
     >
-      <UTimeline :items="missed" :default-value="4" orientation="horizontal" size="lg" color="error" class="hidden w-full md:flex" :ui="missedUi" />
-      <UTimeline :items="missed" :default-value="4" orientation="vertical" size="lg" color="error" class="md:hidden" :ui="missedUi" />
+      <FragAskedVsNeeded />
     </UPageSection>
 
-    <!-- How the forecast works -->
+    <!-- How the forecast works: three product pieces -->
     <UPageSection
       id="forecast"
       title="Know which teams you'll need next quarter"
-      description="Heliboard already knows every project's stages from your tools and weekly reports. Add what each stage needs, and it forecasts the load on every department."
-      class="bg-muted"
-      :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]', features: 'lg:grid-cols-3' }"
-    >
-      <template #features>
-        <UPageFeature
-          v-for="f in forecast"
-          :key="f.title"
-          v-bind="f"
-          orientation="vertical"
-          class="rounded-none border-t-2 border-highlighted pt-4"
-          :ui="{ leadingIcon: 'size-7 text-gdeep', title: 'text-xl', description: 'text-base mt-2' }"
-        />
-      </template>
-    </UPageSection>
-
-    <!-- Trust -->
-    <UPageSection
-      title="Reporting people trust, not fear"
-      description="The forecast is only as good as the reports behind it, and nobody reports honestly to a dashboard that exposes them unfairly. Heliboard is built around three rules so that managers and teams both win."
-      :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]', features: 'lg:grid-cols-3' }"
-    >
-      <template #features>
-        <UPageFeature
-          v-for="f in trust"
-          :key="f.title"
-          v-bind="f"
-          orientation="vertical"
-          class="rounded-none border-t-2 border-highlighted pt-4"
-          :ui="{ leadingIcon: 'size-7 text-gdeep', title: 'text-xl', description: 'text-base mt-2' }"
-        />
-      </template>
-    </UPageSection>
-
-    <!-- Weekly rhythm -->
-    <UPageSection
-      title="One weekly rhythm, every department in the loop"
-      description="Management picks the reporting deadline, for example Friday at 4 PM. Heliboard runs the rest of the loop."
+      description="Heliboard already knows every project's stages from your tools and weekly reports. Add what each stage needs, and it books every team before the work reaches it."
       class="bg-muted"
       :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]' }"
     >
-      <UTimeline :items="steps" :default-value="5" orientation="horizontal" size="lg" class="hidden w-full md:flex" :ui="timelineUi" />
-      <UTimeline :items="steps" :default-value="5" orientation="vertical" size="lg" class="md:hidden" :ui="timelineUi" />
+      <div class="grid gap-x-10 gap-y-12 lg:grid-cols-12">
+        <div class="lg:col-span-4 lg:pt-10">
+          <div class="text-[13px] font-semibold text-gdeep">
+            1 · Stage playbooks
+          </div>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight">
+            Every stage knows which teams it calls
+          </h3>
+          <p class="mt-3 text-[15.5px] text-muted">
+            Design calls architecture. Build calls security and platform. Pre-launch calls legal, support and sales. Start from a template and adjust it to how your company works.
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <FragPlaybook />
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="text-[13px] font-semibold text-gdeep">
+            2 · Requests, drafted by AI
+          </div>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight">
+            Teams hear about the work a quarter early
+          </h3>
+          <p class="mt-3 mb-5 max-w-[48ch] text-[15.5px] text-muted">
+            When a report says build starts in January, Heliboard drafts the request to security, with dates, effort and the clash it already sees.
+          </p>
+          <FragAiRequest />
+        </div>
+        <div class="lg:col-span-6">
+          <div class="text-[13px] font-semibold text-gdeep">
+            3 · Readiness checks
+          </div>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight">
+            No stage starts until its teams are ready
+          </h3>
+          <p class="mt-3 mb-5 max-w-[48ch] text-[15.5px] text-muted">
+            Each team confirms it is ready: support trained, terms approved, security signed off. A missing check turns the project's future weeks amber.
+          </p>
+          <FragReadiness />
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 border-t border-default pt-8">
+        <p class="text-[17px] font-medium">
+          Want to see your own teams on this forecast?
+        </p>
+        <UButton label="Request early access" to="#access" size="lg" trailing-icon="i-lucide-arrow-right" />
+      </div>
+    </UPageSection>
+
+    <!-- Trust: the rules, shown in the product -->
+    <UPageSection
+      title="Reporting people trust, not fear"
+      description="The forecast is only as good as the reports behind it, and nobody reports honestly to a dashboard that exposes them unfairly."
+      orientation="horizontal"
+      :ui="{ container: 'lg:py-24 lg:grid-cols-[.8fr_1.2fr] lg:items-start', title: sectionTitle, description: 'text-[17px]' }"
+    >
+      <template #features>
+        <ul class="grid gap-5">
+          <li v-for="f in trust" :key="f.title" class="flex gap-3">
+            <UIcon :name="f.icon!" class="mt-0.5 size-6 shrink-0 text-gdeep" />
+            <div>
+              <b class="text-[16px] font-semibold">{{ f.title }}</b>
+              <p class="mt-1 text-[15px] text-muted">
+                {{ f.description }}
+              </p>
+            </div>
+          </li>
+        </ul>
+      </template>
+      <div class="grid gap-4">
+        <FragVisibility />
+        <FragHistory />
+      </div>
+    </UPageSection>
+
+    <!-- Weekly rhythm: steps next to what people actually receive -->
+    <UPageSection
+      title="One weekly rhythm, every department in the loop"
+      description="Management picks the reporting deadline, for example Friday at 4 PM. Heliboard runs the rest of the loop, in the tools people already use."
+      orientation="horizontal"
+      class="bg-muted"
+      :ui="{ container: 'lg:py-24 lg:grid-cols-[.9fr_1.1fr] lg:items-start', title: sectionTitle, description: 'text-[17px]' }"
+    >
+      <template #features>
+        <UTimeline :items="steps" :default-value="5" orientation="vertical" size="sm" :ui="rhythmUi" />
+      </template>
+      <FragNotifications />
     </UPageSection>
 
     <!-- AI reports -->
@@ -211,38 +276,44 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-
       <ReportMock />
     </UPageSection>
 
-    <!-- Teams: department load by quarter -->
+    <!-- Teams: a department lead's view plus the whole company at a glance -->
     <UPageSection
       id="teams"
       title="Every team's workload, a quarter before it arrives"
-      description="Each department sees the requests coming its way from every project, measured against the people it has. Red quarters are where launches slip unless someone acts now."
+      description="Each department lead sees the requests coming from every project, measured against the people they have. Red quarters are where launches slip unless someone acts now."
       class="bg-muted"
       :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]' }"
     >
-      <UPageGrid>
-        <UPageCard
-          v-for="d in departmentCards"
-          :key="d.name"
-          variant="outline"
-          :ui="{ root: 'rounded-2xl bg-default', container: 'p-5 sm:p-6 gap-y-3', title: 'text-xl flex items-center gap-2.5', description: 'text-[14px]' }"
-          :description="`${d.capacity} ${d.capacity === 1 ? 'person' : 'people'} for project work`"
-        >
-          <template #title>
-            <UAvatar :text="d.name[0]" size="xs" :style="{ background: d.color }" :ui="{ root: 'rounded-md', fallback: 'text-heli-950 font-semibold' }" />
-            {{ d.name }}
-          </template>
-          <div class="grid gap-2.5">
-            <div v-for="q in d.quarters" :key="q.quarter" class="grid grid-cols-[2.5rem_1fr_3.25rem] items-center gap-2.5 text-[13px]">
-              <span class="font-medium text-muted">{{ q.quarter }}</span>
-              <UProgress :model-value="Math.min(q.percent, 100)" :color="quarterColor[q.state]" size="md" :aria-label="`${d.name}, ${q.quarter} 2027, peak demand ${q.percent}% of capacity`" />
-              <span class="text-right tabular-nums" :class="q.state === 'r' ? 'font-semibold text-error' : 'text-muted'">{{ q.percent }}%</span>
+      <div class="grid items-start gap-6 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-7">
+          <FragTeamInbox />
+        </div>
+        <div class="min-w-0 lg:col-span-5">
+          <div class="rounded-2xl border border-default bg-default p-5">
+            <div class="flex items-baseline justify-between">
+              <b class="text-[15px] font-semibold">All departments, 2027</b>
+              <span class="text-[12px] text-muted">Peak load by quarter</span>
             </div>
+            <div class="mt-3 grid grid-cols-[1fr_repeat(4,2.75rem)] items-center gap-x-1.5 gap-y-2 text-[13px]">
+              <span />
+              <span v-for="q in ['Q1', 'Q2', 'Q3', 'Q4']" :key="q" class="text-center text-[11.5px] text-muted">{{ q }}</span>
+              <template v-for="d in departmentCards" :key="d.name">
+                <span class="flex min-w-0 items-center gap-2"><i class="size-2.5 shrink-0 rounded-full" :style="{ background: d.color }" /><span class="truncate">{{ d.name }}</span></span>
+                <span
+                  v-for="q in d.quarters"
+                  :key="q.quarter"
+                  class="rounded-md py-1 text-center text-[11.5px] font-semibold tabular-nums"
+                  :class="heatClass[q.state]"
+                  :title="`${d.name}, ${q.quarter}: ${q.percent}% of capacity`"
+                >{{ q.percent }}%</span>
+              </template>
+            </div>
+            <p class="mt-4 text-[12.5px] text-muted">
+              Three clashes in 2027: architecture in Q2, security and legal in Q1, integration in Q3 and Q4. Sample data.
+            </p>
           </div>
-        </UPageCard>
-      </UPageGrid>
-      <p class="text-[12.5px] text-muted">
-        Peak weekly demand against capacity in each quarter of 2027. Sample data.
-      </p>
+        </div>
+      </div>
     </UPageSection>
 
     <!-- Integrations -->
@@ -284,28 +355,40 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-
       description="The coordination problem is the same at every size. What changes is how many teams and tools are involved."
       :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]' }"
     >
-      <UPageGrid class="lg:grid-cols-3">
-        <UPageCard
-          v-for="c in sizes"
-          :key="c.title"
-          :icon="c.icon"
-          variant="outline"
-          :ui="{ root: 'rounded-2xl', container: 'p-5 sm:p-6', leadingIcon: 'size-7 text-gdeep', title: 'text-xl flex flex-wrap items-center gap-2.5' }"
-        >
-          <template #title>
-            {{ c.title }}<UBadge :label="c.badge" color="neutral" variant="subtle" class="rounded-full" />
-          </template>
-          <template #description>
-            <p class="text-[15px] text-muted">
-              {{ c.pain }}
-            </p>
-            <p class="mt-3 flex gap-2 text-[15px] text-default">
-              <UIcon name="i-lucide-circle-check" class="mt-0.5 size-5 shrink-0 text-gdeep" />
-              <span>{{ c.gain }}</span>
-            </p>
-          </template>
-        </UPageCard>
-      </UPageGrid>
+      <UTabs :items="sizeTabs" variant="link" color="neutral" size="lg" class="w-full" :ui="{ list: 'border-b border-default overflow-x-auto', trigger: 'text-[15px] shrink-0' }">
+        <template #content="{ item }">
+          <div class="grid items-center gap-8 pt-6 lg:grid-cols-2">
+            <div>
+              <p class="text-[17px] text-muted">
+                {{ item.pain }}
+              </p>
+              <p class="mt-4 flex gap-2.5 text-[17px]">
+                <UIcon name="i-lucide-circle-check" class="mt-1 size-5 shrink-0 text-gdeep" />
+                <span>{{ item.gain }}</span>
+              </p>
+            </div>
+            <FragFrame :label="`Typical setup / ${item.label}`" zoom="Sample company">
+              <div class="grid grid-cols-3 gap-3">
+                <div v-for="st in item.stats" :key="st[1]" class="rounded-xl border border-default p-3">
+                  <b class="block text-2xl font-semibold tabular-nums">{{ st[0] }}</b>
+                  <span class="text-[12px] text-muted">{{ st[1] }}</span>
+                </div>
+              </div>
+              <div class="mt-4 text-[12.5px] font-medium text-muted">
+                Team forecast, next 12 weeks
+              </div>
+              <div class="mt-2 grid max-w-md gap-1.5">
+                <div v-for="row in item.rows" :key="row.name" class="grid grid-cols-[110px_1fr] items-center gap-2 text-[12.5px]">
+                  <span class="truncate">{{ row.name }}</span>
+                  <span class="grid grid-cols-12 gap-0.5">
+                    <i v-for="(c, ci) in row.cells" :key="ci" class="aspect-square rounded-[3px]" :class="miniCell[c]" />
+                  </span>
+                </div>
+              </div>
+            </FragFrame>
+          </div>
+        </template>
+      </UTabs>
     </UPageSection>
 
     <!-- Security -->
@@ -313,26 +396,24 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-
       id="security"
       title="Enterprise security from the first sign-up"
       description="Companies can bring Heliboard under their own security umbrella: their identity provider, their policies, their domain."
+      orientation="horizontal"
       class="bg-muted"
-      :ui="{ container: 'lg:py-24', header: 'text-left max-w-none', title: `text-left ${sectionTitle}`, description: 'text-left text-[17px] max-w-[62ch]' }"
+      :ui="{ container: 'lg:py-24 lg:items-start', title: sectionTitle, description: 'text-[17px]' }"
     >
-      <UPageGrid>
-        <UPageCard
-          v-for="s in security"
-          :key="s.title"
-          :icon="s.icon"
-          :title="s.title"
-          :description="s.description"
-          variant="outline"
-          :ui="{ root: 'rounded-2xl bg-default', leadingIcon: 'size-7 text-gdeep', title: 'text-xl', description: 'text-[15px]' }"
-        >
-          <template v-if="s.slot === 'domain'" #description>
-            Move from <code class="rounded border border-default bg-muted px-1.5 py-0.5 text-[13px]">heliboard.ai/hexlab</code>
-            to <code class="rounded border border-default bg-muted px-1.5 py-0.5 text-[13px] break-all">reporting.hexlab.com</code>,
-            so corporate network policies cover it.
-          </template>
-        </UPageCard>
-      </UPageGrid>
+      <template #features>
+        <ul class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          <li v-for="sec in security" :key="sec.title" class="flex gap-2.5">
+            <UIcon :name="sec.icon" class="mt-0.5 size-5 shrink-0 text-gdeep" />
+            <div>
+              <b class="text-[15px] font-semibold">{{ sec.title }}</b>
+              <p class="mt-0.5 text-[14px] text-muted">
+                {{ sec.short }}
+              </p>
+            </div>
+          </li>
+        </ul>
+      </template>
+      <FragAdmin />
     </UPageSection>
 
     <!-- MVP -->

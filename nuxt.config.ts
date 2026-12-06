@@ -10,6 +10,13 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Server-only settings for the request form. Set them as NUXT_RESEND_API_KEY, NUXT_ADMIN_EMAIL, NUXT_RESEND_FROM.
+  runtimeConfig: {
+    resendApiKey: '',
+    adminEmail: '',
+    resendFrom: ''
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
@@ -46,8 +53,7 @@ export default defineNuxtConfig({
     }
   },
 
-  // The landing page is fully static, so it is prerendered.
-  // That keeps it deployable to Cloudflare Workers static assets or Cloudflare Pages.
+  // The landing page is prerendered; only /api/access runs on the server (a Pages Function on Cloudflare).
   routeRules: {
     '/': { prerender: true }
   },

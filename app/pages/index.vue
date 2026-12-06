@@ -117,6 +117,9 @@ const later = [
   ['More connectors', 'based on customer demand']
 ]
 
+const { public: { cdnUrl } } = useRuntimeConfig()
+const heroVideo = `${cdnUrl}/media/video/hf_20261206_205411_fc62c3ec-71f9-4b2f-87a0-b2c38a0ad20d.mp4`
+
 const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.05] tracking-[-0.025em]'
 </script>
 
@@ -140,6 +143,10 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-
         links: 'justify-start gap-3'
       }"
     >
+      <template #top>
+        <HeroVideo :src="heroVideo" poster="/media/hero-poster.webp" />
+      </template>
+
       <template #title>
         <span aria-hidden="true">🚁</span> Every project, every team, seen from above.
       </template>

@@ -14,7 +14,14 @@ export default defineNuxtConfig({
   runtimeConfig: {
     resendApiKey: '',
     adminEmail: '',
-    resendFrom: ''
+    resendFrom: '',
+    public: {
+      // Media CDN. Dev uses the public R2 bucket URL, production builds use cdn.heliboard.ai.
+      // Override with NUXT_PUBLIC_CDN_URL.
+      cdnUrl: process.env.NODE_ENV === 'production'
+        ? 'https://cdn.heliboard.ai'
+        : 'https://pub-86188fd5085f4195beae89ee249128e5.r2.dev'
+    }
   },
 
   app: {

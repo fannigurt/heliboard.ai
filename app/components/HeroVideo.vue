@@ -124,7 +124,8 @@ useHead({ link: [{ rel: 'preconnect', href: new URL(props.src).origin }] })
       @ended="onEnded"
     />
     <!-- Scrim: washes the footage toward the page color so the headline keeps full contrast in light and dark mode. -->
-    <div class="absolute inset-0 bg-default/80 lg:bg-transparent lg:bg-linear-to-r lg:from-default lg:from-25% lg:via-default/75 lg:via-55% lg:to-default/35" />
+    <!-- One even wash across the whole width, so the city reads the same on the left and the right. -->
+    <div class="absolute inset-0 bg-default/55 dark:bg-default/50" />
     <div class="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-default/70 to-transparent" />
   </div>
 </template>
@@ -132,7 +133,7 @@ useHead({ link: [{ rel: 'preconnect', href: new URL(props.src).origin }] })
 <style scoped>
 /* Fade the footage into the page well before the app window, so the product stays the focus. */
 .hero-video {
-  mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 82%);
 }
 
 .hero-video-media {

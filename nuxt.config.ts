@@ -44,7 +44,8 @@ export default defineNuxtConfig({
   // Nuxt Fonts (installed by Nuxt UI) downloads and self-hosts these at build time.
   fonts: {
     families: [
-      { name: 'Geist', weights: [400, 500, 600, 700], global: true }
+      { name: 'Geist', weights: [400, 500, 600, 700], global: true },
+      { name: 'Bricolage Grotesque', weights: [700], global: true }
     ]
   },
 

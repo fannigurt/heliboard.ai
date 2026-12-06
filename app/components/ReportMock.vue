@@ -5,7 +5,7 @@ const submitted = ref(false)
 const fields = [
   { title: 'Achievements', items: ['End-to-end payment flow works in staging', 'API response time down 28% after middleware tuning', 'Two pilot customers started UAT'] },
   { title: 'Risks and issues', items: ['PCI audit confirmation pushed by 4 business days', 'KYC provider delay cost 2 days of onboarding tests', 'Peak-hour load testing still in progress'] },
-  { title: 'Key updates', items: ['Stripe and internal ledger API connected', 'Sandbox opened for external payment providers', 'Refund and dispute rules finalized'] },
+  { title: 'Needs from other teams', items: ['Security: PCI-DSS review, Jan 4 to Feb 14', 'Customer support: refunds training from Feb 1', 'Legal: merchant terms signed by Feb 26'] },
   { title: 'Plans for next week', items: ['Finish the UAT cycle with pilot customers', 'Deploy to the limited-access environment', 'Complete PCI-DSS documentation'] }
 ]
 

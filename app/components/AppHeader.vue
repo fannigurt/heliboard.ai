@@ -4,7 +4,7 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 const items: NavigationMenuItem[] = [
   { label: 'Helicopter view', to: '#view' },
   { label: 'AI reports', to: '#reports' },
-  { label: 'Projects', to: '#projects' },
+  { label: 'Team forecast', to: '#forecast' },
   { label: 'Integrations', to: '#integrations' },
   { label: 'Security', to: '#security' },
   { label: 'MVP', to: '#mvp' }

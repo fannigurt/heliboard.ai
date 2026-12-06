@@ -135,29 +135,6 @@ export function weekDates(w: number) {
   return `${f(start)} to ${f(end)}`
 }
 
-export interface ProjectCardData {
-  name: string
-  description: string
-  status: 'g' | 'a' | 'r' | 'c'
-  statusLabel: string
-  due: string
-  budget: string
-  color: string
-  strip: string
-  dueBad?: boolean
-  budgetBad?: boolean
-  warning?: [string, string]
-}
-
-export const projectCards: ProjectCardData[] = [
-  { name: 'Payment System Implementation', description: 'Payments platform for merchant onboarding', status: 'g', statusLabel: 'On track', due: 'Feb 27, 2027', budget: '$400,000', color: '#ff8a3d', strip: 'ggggaggggggggggg' },
-  { name: 'Atica Banking App', description: 'Retail banking app for iOS and Android', status: 'g', statusLabel: 'On track', due: 'Mar 31, 2027', budget: '$605,100', color: '#4fd38b', strip: 'gggggaggggaggggg' },
-  { name: 'Leaf CRM', description: 'CRM rollout for the sales team', status: 'c', statusLabel: 'Completed', due: 'Oct 10, 2026', budget: '$36,400', color: '#7fb3ff', strip: 'gggggggggggggggg' },
-  { name: 'Finance Dispatch', description: 'Automated invoice routing', status: 'a', statusLabel: 'At risk', due: 'Jan 25, 2027', budget: '$284,900', color: '#c9a7ff', strip: 'gggggagggaagaaag' },
-  { name: 'Buldozer CRM', description: 'Field service CRM migration', status: 'r', statusLabel: 'Off track', due: 'Dec 18, 2026', budget: '$284,900', color: '#ff9a9d', strip: 'ggggaagaanaarrar', dueBad: true, warning: ['Behind schedule', 'Likely to miss the December milestone.'] },
-  { name: 'Aviasales App', description: 'Booking app redesign', status: 'r', statusLabel: 'Off track', due: 'Apr 22, 2027', budget: '$284,900', color: '#ffc533', strip: 'gggaggaagaagaara', budgetBad: true, warning: ['Over budget', 'Spending is above plan and will not recover without changes.'] }
-]
-
 export const integrations = [
   { src: '/logos/jira-software.svg', alt: 'Jira Software', class: 'max-h-16 max-w-full scale-[1.3]' },
   { src: '/logos/gitlab-wordmark-1.svg', alt: 'GitLab' },
@@ -173,4 +150,15 @@ export const integrations = [
   { src: '/logos/google-analytics-3.svg', alt: 'Google Analytics' },
   { src: '/logos/zendesk-1.svg', alt: 'Zendesk' },
   { src: '/logos/airtable-1.svg', alt: 'Airtable' }
+]
+
+const logo = (alt: string) => integrations.find(l => l.alt === alt)!
+
+/** Integrations grouped by the department whose work they carry */
+export const integrationGroups = [
+  { label: 'Delivery', logos: ['Jira Software', 'GitLab', 'monday.com'].map(logo) },
+  { label: 'Sales', logos: ['Salesforce', 'HubSpot', 'Pipedrive'].map(logo) },
+  { label: 'Finance', logos: ['NetSuite', 'QuickBooks', 'Odoo'].map(logo) },
+  { label: 'Support and data', logos: ['Zendesk', 'Airtable', 'Google Analytics'].map(logo) },
+  { label: 'Collaboration', logos: ['Slack', 'Gmail'].map(logo) }
 ]

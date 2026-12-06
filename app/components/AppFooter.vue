@@ -4,7 +4,7 @@
       <BrandLogo />
     </template>
     <p class="text-muted">
-      heliboard.ai · Project reporting with a view from above
+      heliboard.ai · Every project and every team, seen from above
     </p>
     <template #right>
       <span class="text-muted">© 2026 Heliboard AI</span>

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'heliboard.ai: every project, seen from above',
-  description: 'Heliboard AI reads your project tools, drafts each manager\'s weekly report, and lays every project on one screen, week by week, colored by how each week really went.',
-  ogTitle: 'Heliboard AI: every project, seen from above',
-  ogDescription: 'AI weekly project reports and a helicopter view of every project, week by week.',
+  title: 'heliboard.ai: every project, every team, seen from above',
+  description: 'Heliboard AI reads your project tools, lays every project on one map, and forecasts when architecture, security, legal and support will be needed, so every team is ready on time.',
+  ogTitle: 'Heliboard AI: every project, every team, seen from above',
+  ogDescription: 'A helicopter view of every project and a forecast of which teams each one will need next.',
   themeColor: '#ffffff'
 })
 </script>

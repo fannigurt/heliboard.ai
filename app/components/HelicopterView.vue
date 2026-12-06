@@ -5,7 +5,12 @@ import {
   weekDates, weekState, WEEKS
 } from '~/data/board'
 import type { BoardRow, CellState } from '~/data/board'
+import {
+  demands, departmentLoad, departments, FORECAST_WEEKS, forecastLabel, forecastWeekDates, loadState,
+  teamActions, teamNotes, teamSuggestion
+} from '~/data/teams'
 
+type Lens = 'projects' | 'teams'
 type Altitude = 'portfolio' | 'projects' | 'days'
 
 interface Cell {
@@ -13,6 +18,9 @@ interface Cell {
   state: CellState
   label: string
   now: boolean
+  title: string
+  sub: string
+  when: string
 }
 
 interface Row {
@@ -21,44 +29,54 @@ interface Row {
   cells: Cell[]
 }
 
+interface GroupHead {
+  name: string
+  tech: string
+  color: string
+  initial: string
+  team?: string[]
+  more?: number
+}
+
 interface Group {
-  head?: (typeof boardProjects)[number]
+  head?: GroupHead
   rows: Row[]
 }
 
-const altitudes = [
-  { value: 'portfolio', title: 'Portfolio', description: '1,500 ft' },
-  { value: 'projects', title: 'Projects', description: '500 ft' },
-  { value: 'days', title: 'Days', description: '100 ft' }
-] satisfies StepperItem[]
+const lensTabs: TabsItem[] = [
+  { label: 'Projects', value: 'projects', icon: 'i-lucide-folder-kanban' },
+  { label: 'Teams', value: 'teams', icon: 'i-lucide-users' }
+]
 
-const altitudeTabs: TabsItem[] = altitudes.map(a => ({ label: a.title, value: a.value }))
-
-const titles: Record<Altitude, [string, string]> = {
-  portfolio: ['All projects', '6 projects, 2026, by week'],
-  projects: ['Projects by stage', '2 projects, 8 stages, 2026, by week'],
-  days: ['Working days', '2 projects, last 6 weeks, by day']
+const altitudeItems: Record<Lens, StepperItem[]> = {
+  projects: [
+    { value: 'portfolio', title: 'Portfolio', description: '1,500 ft' },
+    { value: 'projects', title: 'Projects', description: '500 ft' },
+    { value: 'days', title: 'Days', description: '100 ft' }
+  ],
+  teams: [
+    { value: 'portfolio', title: 'Departments', description: '1,500 ft' },
+    { value: 'projects', title: 'Requests', description: '500 ft' }
+  ]
 }
 
-// Each altitude opens on the cell with the most telling AI note
-const defaults: Record<Altitude, { key: string, state: CellState }> = {
-  portfolio: { key: 'Buldozer CRM|49', state: 'r' },
-  projects: { key: 'Requirements spec #23|39', state: 'a' },
-  days: { key: 'Mobile design prototype|49', state: 'r' }
+const titles: Record<Lens, Partial<Record<Altitude, [string, string]>>> = {
+  projects: {
+    portfolio: ['All projects', '6 projects, 2026, by week'],
+    projects: ['Projects by stage', '2 projects, 8 stages, 2026, by week'],
+    days: ['Working days', '2 projects, last 6 weeks, by day']
+  },
+  teams: {
+    portfolio: ['Team forecast', '6 departments, demand from 7 projects, 2027, by week'],
+    projects: ['Requests by department', 'Which projects need each team, 2027, by week']
+  }
 }
 
-const altitude = ref<Altitude>('projects')
-const selected = ref(defaults.projects)
+const lens = ref<Lens>('teams')
+const altitude = ref<Altitude>('portfolio')
 
-watch(altitude, (a) => {
-  selected.value = defaults[a]
-  nextTick(scrollToNow)
-})
-
-const columns = computed(() => (altitude.value === 'days' ? 30 : WEEKS))
-const headLabels = computed(() =>
-  altitude.value === 'days' ? ['Nov 9', 'Nov 16', 'Nov 23', 'Nov 30', 'Dec 7', 'Dec 14'] : MONTHS
-)
+const altitudes = computed(() => altitudeItems[lens.value])
+const altitudeTabs = computed<TabsItem[]>(() => altitudes.value.map(a => ({ label: a.title, value: a.value as string })))
 
 // Small deterministic random so server and client render the same "days" view
 function seeded(n: number) {
@@ -68,15 +86,18 @@ function seeded(n: number) {
 
 const TODAY = new Date(2026, 11, 4)
 
-function weekCells(row: BoardRow): Cell[] {
+function weekCells(row: BoardRow, project: string): Cell[] {
   return Array.from({ length: WEEKS }, (_, i) => {
     const w = i + 1
     const state = weekState(row, w)
-    return { key: `${row.name}|${w}`, state, now: w === NOW_WEEK && state !== 'e', label: `${row.name}, week ${w}, ${stateLabel[state]}` }
+    return {
+      key: `${row.name}|${w}`, state, now: w === NOW_WEEK && state !== 'e', label: `${row.name}, week ${w}, ${stateLabel[state]}`,
+      title: row.name, sub: project, when: `Week ${w} · ${weekDates(w)}`
+    }
   })
 }
 
-function dayCells(row: BoardRow): Cell[] {
+function dayCells(row: BoardRow, project: string): Cell[] {
   const rnd = seeded(row.start * 31 + row.end)
   return Array.from({ length: 30 }, (_, i) => {
     const week = 46 + Math.floor(i / 5)
@@ -84,33 +105,109 @@ function dayCells(row: BoardRow): Cell[] {
     let state = weekState(row, week)
     if (state === 'g' && rnd() < 0.12) state = 'a'
     if (day > TODAY && state !== 'e') state = 'p'
-    return { key: `${row.name}|${week}`, state, now: false, label: `${row.name}, ${MONTHS[day.getMonth()]} ${day.getDate()}, ${stateLabel[state]}` }
+    const date = `${MONTHS[day.getMonth()]} ${day.getDate()}`
+    return {
+      key: `${row.name}|${week}`, state, now: false, label: `${row.name}, ${date}, ${stateLabel[state]}`,
+      title: row.name, sub: project, when: `Week ${week} · ${date}`
+    }
+  })
+}
+
+function departmentCells(name: string, capacity: number): Cell[] {
+  return Array.from({ length: FORECAST_WEEKS }, (_, i) => {
+    const w = i + 1
+    const load = departmentLoad(name, w)
+    const state = loadState(load, capacity)
+    return {
+      key: `${name}|${w}`, state, now: false, label: `${name}, week ${w} of 2027, ${forecastLabel[state]}`,
+      title: name, sub: `${load.toLocaleString('en-US')} of ${capacity} people needed`, when: `Week ${w} · ${forecastWeekDates(w)}, 2027`
+    }
+  })
+}
+
+function requestCells(department: string, capacity: number, project: string): Cell[] {
+  const mine = demands.filter(d => d.department === department && d.project === project)
+  return Array.from({ length: FORECAST_WEEKS }, (_, i) => {
+    const w = i + 1
+    const need = mine.find(d => w >= d.start && w <= d.end)
+    const state: CellState = need ? loadState(departmentLoad(department, w), capacity) : 'e'
+    return {
+      key: `${department}/${project}|${w}`, state, now: false,
+      label: need ? `${project} needs ${department} for ${need.need}, week ${w} of 2027, team ${forecastLabel[state].toLowerCase()}` : '',
+      title: need?.need ?? project, sub: `${project} · ${department}`, when: `Week ${w} · ${forecastWeekDates(w)}, 2027`
+    }
   })
 }
 
 const groups = computed<Group[]>(() => {
-  if (altitude.value === 'portfolio') {
-    return [{ rows: portfolioRows.map(r => ({ name: r.name, color: r.color, cells: weekCells(r) })) }]
+  if (lens.value === 'teams') {
+    if (altitude.value === 'portfolio') {
+      return [{ rows: departments.map(d => ({ name: d.name, color: d.color, cells: departmentCells(d.name, d.capacity) })) }]
+    }
+    return departments.map((d) => {
+      const projects = [...new Set(demands.filter(x => x.department === d.name).map(x => x.project))]
+      return {
+        head: { name: d.name, tech: `${d.capacity} ${d.capacity === 1 ? 'person' : 'people'} for project work · ${projects.length} projects need this team`, color: d.color, initial: d.name[0]! },
+        rows: projects.map(p => ({ name: p, cells: requestCells(d.name, d.capacity, p) }))
+      }
+    })
   }
-  const cellsFor = altitude.value === 'days' ? dayCells : weekCells
-  return boardProjects.map(p => ({ head: p, rows: p.rows.map(r => ({ name: r.name, cells: cellsFor(r) })) }))
+  if (altitude.value === 'portfolio') {
+    return [{ rows: portfolioRows.map(r => ({ name: r.name, color: r.color, cells: weekCells(r, 'Portfolio') })) }]
+  }
+  const days = altitude.value === 'days'
+  return boardProjects.map(p => ({
+    head: p,
+    rows: p.rows.map(r => ({ name: r.name, cells: days ? dayCells(r, p.name) : weekCells(r, p.name) }))
+  }))
 })
 
+// Each view opens on the cell with the most telling AI note
+const defaults: Record<string, string> = {
+  'projects:portfolio': 'Buldozer CRM|49',
+  'projects:projects': 'Requirements spec #23|39',
+  'projects:days': 'Mobile design prototype|49',
+  'teams:portfolio': 'Architecture|24',
+  'teams:projects': 'Security/Atica Banking App|6'
+}
+
+function findCell(key: string) {
+  for (const g of groups.value) {
+    for (const r of g.rows) {
+      const c = r.cells.find(x => x.key === key && x.state !== 'e')
+      if (c) return c
+    }
+  }
+  return groups.value[0]!.rows[0]!.cells.find(x => x.state !== 'e')!
+}
+
+const selected = ref<Cell>(findCell(defaults['teams:portfolio']!))
+
+function resetSelection() {
+  selected.value = findCell(defaults[`${lens.value}:${altitude.value}`]!)
+  nextTick(scrollToStart)
+}
+
+watch(lens, (l) => {
+  if (!altitudeItems[l].some(a => a.value === altitude.value)) altitude.value = 'portfolio'
+  resetSelection()
+})
+watch(altitude, resetSelection)
+
+const columns = computed(() => (lens.value === 'projects' && altitude.value === 'days' ? 30 : WEEKS))
+const headLabels = computed(() =>
+  lens.value === 'projects' && altitude.value === 'days' ? ['Nov 9', 'Nov 16', 'Nov 23', 'Nov 30', 'Dec 7', 'Dec 14'] : MONTHS
+)
+
 const detail = computed(() => {
-  const { key, state } = selected.value
-  const [task, week] = key.split('|') as [string, string]
-  const note = boardNotes[key]
-  const project = altitude.value === 'portfolio'
-    ? 'Portfolio'
-    : boardProjects.find(p => p.rows.some(r => r.name === task))?.name ?? ''
+  const cell = selected.value
+  const teams = lens.value === 'teams'
+  const note = teams ? teamNotes[cell.key] : boardNotes[cell.key]
   return {
-    task,
-    week: Number(week),
-    dates: weekDates(Number(week)),
-    project,
-    state,
-    text: note?.text ?? stateSuggestion[state],
-    actions: note?.actions ?? stateActions[state]
+    ...cell,
+    badge: teams ? forecastLabel[cell.state] : stateLabel[cell.state],
+    text: note?.text ?? (teams ? teamSuggestion : stateSuggestion)[cell.state],
+    actions: note?.actions ?? (teams ? teamActions : stateActions)[cell.state]
   }
 })
 
@@ -127,26 +224,34 @@ const cellClass: Record<CellState, string> = {
   e: 'bg-transparent pointer-events-none'
 }
 
-const legend = [
-  { label: 'Good week', class: 'bg-heli-500' },
-  { label: 'Blockers', class: 'bg-rag-amber-500' },
-  { label: 'Stopped', class: 'bg-rag-red-500' },
-  { label: 'No report', class: 'bg-noreport' },
-  { label: 'Planned', class: 'shadow-[inset_0_0_0_1px_var(--color-noreport)]' },
-  { label: 'This week', class: 'shadow-[0_0_0_1.5px_var(--color-ink-950)]' }
-]
+const legends: Record<Lens, { label: string, class: string }[]> = {
+  projects: [
+    { label: 'Good week', class: 'bg-heli-500' },
+    { label: 'Blockers', class: 'bg-rag-amber-500' },
+    { label: 'Stopped', class: 'bg-rag-red-500' },
+    { label: 'No report', class: 'bg-noreport' },
+    { label: 'Planned', class: 'shadow-[inset_0_0_0_1px_var(--color-noreport)]' },
+    { label: 'This week', class: 'shadow-[0_0_0_1.5px_var(--color-ink-950)]' }
+  ],
+  teams: [
+    { label: 'Fits capacity', class: 'bg-heli-500' },
+    { label: 'Near capacity', class: 'bg-rag-amber-500' },
+    { label: 'Over capacity', class: 'bg-rag-red-500' },
+    { label: 'Free capacity', class: 'shadow-[inset_0_0_0_1px_var(--color-noreport)]' }
+  ]
+}
 
 function select(cell: Cell) {
   if (cell.state === 'e') return
-  selected.value = { key: cell.key, state: cell.state }
+  selected.value = cell
 }
 
-// Keep the current weeks in view when the board is narrower than the year
+// Projects lens keeps the current weeks in view; the Teams forecast starts at January
 const scroller = ref<HTMLElement | null>(null)
-function scrollToNow() {
-  if (scroller.value) scroller.value.scrollLeft = scroller.value.scrollWidth
+function scrollToStart() {
+  if (scroller.value) scroller.value.scrollLeft = lens.value === 'teams' ? 0 : scroller.value.scrollWidth
 }
-onMounted(scrollToNow)
+onMounted(scrollToStart)
 </script>
 
 <template>
@@ -161,8 +266,17 @@ onMounted(scrollToNow)
       <div class="flex flex-wrap items-center gap-3">
         <b class="text-[15px] font-semibold">Hexlab</b>
         <span class="text-sm text-muted">/ Helicopter view</span>
-        <UBadge label="All projects · 2026" color="neutral" variant="outline" size="lg" class="font-normal text-muted" />
-        <UButton label="AI helicopter view report" color="secondary" icon="i-lucide-sparkles" class="md:ms-auto" />
+        <UTabs
+          v-model="lens"
+          :items="lensTabs"
+          :content="false"
+          size="sm"
+          variant="pill"
+          color="neutral"
+          aria-label="What to see from above"
+          :ui="{ list: 'p-0.5', trigger: 'px-2.5' }"
+        />
+        <UButton :label="lens === 'teams' ? 'AI team forecast' : 'AI helicopter view report'" color="secondary" icon="i-lucide-sparkles" class="md:ms-auto" />
       </div>
     </template>
 
@@ -209,9 +323,9 @@ onMounted(scrollToNow)
     <div class="min-w-0 px-4 pt-4 pb-3.5 sm:px-[18px]">
       <div class="mb-2.5 flex flex-wrap items-baseline gap-3">
         <h3 class="text-[17px] font-semibold">
-          {{ titles[altitude][0] }}
+          {{ titles[lens][altitude]?.[0] }}
         </h3>
-        <span class="text-[13.5px] text-muted">{{ titles[altitude][1] }}</span>
+        <span class="text-[13.5px] text-muted">{{ titles[lens][altitude]?.[1] }}</span>
       </div>
 
       <div ref="scroller" class="overflow-x-auto pb-1.5">
@@ -238,13 +352,13 @@ onMounted(scrollToNow)
                   {{ group.head.tech }}
                 </div>
               </div>
-              <UAvatarGroup size="2xs" class="ms-1.5 shrink-0">
+              <UAvatarGroup v-if="group.head.team" size="2xs" class="ms-1.5 shrink-0">
                 <UAvatar v-for="c in group.head.team" :key="c" :style="{ background: c }" alt="Team member" text=" " />
                 <UAvatar :text="`+${group.head.more}`" class="bg-heli-500" :ui="{ fallback: 'text-heli-950 text-[9px] font-semibold' }" />
               </UAvatarGroup>
             </div>
 
-            <template v-for="row in group.rows" :key="row.name">
+            <template v-for="row in group.rows" :key="`${gi}-${row.name}`">
               <div class="sticky left-0 z-10 flex items-center gap-2 self-stretch truncate bg-default text-[13.5px]" :title="row.name">
                 <UAvatar
                   v-if="row.color"
@@ -279,7 +393,7 @@ onMounted(scrollToNow)
       </div>
 
       <div class="mt-3 flex flex-wrap gap-4 text-[12.5px] text-muted">
-        <span v-for="l in legend" :key="l.label" class="inline-flex items-center gap-1.5">
+        <span v-for="l in legends[lens]" :key="l.label" class="inline-flex items-center gap-1.5">
           <i class="inline-block size-[11px] rounded-[3px]" :class="l.class" />{{ l.label }}
         </span>
       </div>
@@ -288,24 +402,24 @@ onMounted(scrollToNow)
     <!-- What the AI found for the selected cell -->
     <aside
       aria-live="polite"
-      class="grid min-w-0 items-start gap-3.5 border-t border-default p-[18px] md:col-span-2 md:grid-cols-2 xl:col-span-1 xl:grid-cols-1 xl:content-start xl:border-s xl:border-t-0"
+      class="grid min-w-0 items-start gap-3.5 border-t border-default p-[18px] md:col-span-2 md:grid-cols-2 xl:col-span-1 xl:grid-cols-[minmax(0,1fr)] xl:content-start xl:border-s xl:border-t-0"
     >
       <div>
         <div class="text-[12.5px] text-muted">
-          Week {{ detail.week }} · {{ detail.dates }}
+          {{ detail.when }}
         </div>
         <h4 class="mt-0.5 text-[17px] leading-tight font-semibold">
-          {{ detail.task }}
+          {{ detail.title }}
         </h4>
         <div class="mt-0.5 text-[12.5px] text-muted">
-          {{ detail.project }}
+          {{ detail.sub }}
         </div>
         <UBadge
           :color="ragColor[detail.state]"
           variant="subtle"
           size="lg"
           class="mt-2.5 rounded-full"
-          :label="stateLabel[detail.state]"
+          :label="detail.badge"
         />
       </div>
 
@@ -328,6 +442,7 @@ onMounted(scrollToNow)
             :icon="action.startsWith('AI') ? 'i-lucide-sparkles' : undefined"
             block
             class="min-w-0 justify-start whitespace-normal text-left"
+            :ui="{ label: 'whitespace-normal overflow-visible' }"
           />
         </div>
       </div>

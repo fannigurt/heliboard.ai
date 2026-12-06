@@ -117,6 +117,9 @@ const later = [
   ['More connectors', 'based on customer demand']
 ]
 
+const { public: { cdnUrl } } = useRuntimeConfig()
+const heroVideo = `${cdnUrl}/media/video/hf_20261206_205411_fc62c3ec-71f9-4b2f-87a0-b2c38a0ad20d.mp4`
+
 const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.05] tracking-[-0.025em]'
 </script>
 
@@ -128,20 +131,23 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-
       description="Heliboard AI reads your project tools, lays every project on one map, and forecasts when architecture, security, legal and support will be needed, so every team is ready before the work reaches it."
       :links="[
         { label: 'Request early access', to: '#access', size: 'xl' },
-        { label: 'See how the forecast works', to: '#forecast', size: 'xl', variant: 'outline' }
+        { label: 'See how the forecast works', to: '#forecast', size: 'xl', variant: 'outline', class: 'bg-default/70 backdrop-blur-sm' }
       ]"
       :ui="{
-        container: 'py-10 sm:py-16 lg:py-22 gap-8 sm:gap-y-12',
-        wrapper: 'flex flex-wrap items-end justify-between gap-x-10 gap-y-5 text-left',
-        header: 'contents',
-        title: 'basis-full text-left text-[40px] sm:text-6xl lg:text-[84px] font-semibold leading-none tracking-[-0.035em] max-w-[13ch]',
-        description: 'mt-0 max-w-[54ch] text-left text-[17px] text-muted',
-        footer: 'mt-0',
-        links: 'justify-start gap-3'
+        container: 'pt-20 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-22 gap-14 sm:gap-y-20',
+        wrapper: 'flex flex-col items-center text-center',
+        title: 'text-[40px] sm:text-6xl lg:text-[84px] font-semibold leading-[0.98] tracking-[-0.035em] max-w-[14ch] sm:max-w-none mx-auto [text-shadow:0_0_40px_var(--ui-bg)]',
+        description: 'mt-6 max-w-[58ch] mx-auto text-[17px] sm:text-lg font-medium text-highlighted [text-shadow:0_0_12px_var(--ui-bg),0_0_28px_var(--ui-bg)]',
+        footer: 'mt-9',
+        links: 'justify-center gap-3'
       }"
     >
+      <template #top>
+        <HeroVideo :src="heroVideo" poster="/media/hero-poster.webp" />
+      </template>
+
       <template #title>
-        <span aria-hidden="true">🚁</span> Every project, every team, seen from above.
+        <span aria-hidden="true">🚁</span> Every project, every team,<br class="max-sm:hidden"> seen from above.
       </template>
 
       <div id="view">

@@ -9,6 +9,9 @@ interface State {
 }
 
 const state = reactive<State>({ name: '', email: '', company: '', projects: '1 to 5' })
+const website = ref('') // honeypot, hidden from people
+const sending = ref(false)
+const sent = ref(false)
 const projectOptions = ['1 to 5', '6 to 20', '21 to 50', 'More than 50']
 const toast = useToast()
 
@@ -19,14 +22,28 @@ function validate(s: State): FormError[] {
   return errors
 }
 
-// The live site will send this to a backend. For now nothing leaves the page.
-function onSubmit(event: FormSubmitEvent<State>) {
-  toast.add({
-    title: `Thanks, ${event.data.name.trim()}`,
-    description: 'This preview does not send anything yet; the live site will.',
-    icon: 'i-lucide-check',
-    color: 'success'
-  })
+async function onSubmit(event: FormSubmitEvent<State>) {
+  sending.value = true
+  try {
+    await $fetch('/api/access', { method: 'POST', body: { ...event.data, website: website.value } })
+    sent.value = true
+    toast.add({
+      title: `Thanks, ${event.data.name.trim()}`,
+      description: 'We got your request and will be in touch soon.',
+      icon: 'i-lucide-check',
+      color: 'success'
+    })
+  } catch (e) {
+    const message = (e as { data?: { statusMessage?: string } }).data?.statusMessage
+    toast.add({
+      title: 'Your request was not sent',
+      description: message ?? 'Please try again in a minute.',
+      icon: 'i-lucide-triangle-alert',
+      color: 'error'
+    })
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
@@ -48,9 +65,13 @@ function onSubmit(event: FormSubmitEvent<State>) {
         <USelect v-model="state.projects" :items="projectOptions" size="xl" class="w-full" />
       </UFormField>
     </div>
+    <input v-model="website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
     <UButton
       type="submit"
-      label="Request early access"
+      :label="sent ? 'Request sent' : 'Request early access'"
+      :icon="sent ? 'i-lucide-check' : undefined"
+      :loading="sending"
+      :disabled="sent"
       size="xl"
       block
     />

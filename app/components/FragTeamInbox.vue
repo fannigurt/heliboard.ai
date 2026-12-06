@@ -28,7 +28,7 @@ const word: Record<string, string> = { g: 'Fits', a: 'Tight', r: 'Clash', p: 'Fr
     <div class="mt-4 grid grid-cols-4 items-end gap-3" aria-label="Peak demand by quarter">
       <div v-for="q in quarters" :key="q.quarter" class="text-center">
         <div class="relative mx-auto flex h-24 w-full max-w-16 items-end rounded-md bg-elevated/70">
-          <div class="absolute inset-x-0 border-t border-dashed border-ink-950/50" style="bottom: 66%" />
+          <div class="absolute inset-x-0 border-t border-dashed border-strong/50" style="bottom: 66%" />
           <div class="w-full rounded-md transition-all" :class="bar[q.state]" :style="{ height: `${Math.min(q.percent, 150) / 1.5}%` }" />
         </div>
         <div class="mt-1.5 text-[12px] font-medium">

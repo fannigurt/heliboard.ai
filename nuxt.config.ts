@@ -24,9 +24,9 @@ export default defineNuxtConfig({
     }
   },
 
-  // The page is designed light-first: white ground, near-black ink.
+  // Follows the visitor's system setting; the header has a light/dark switch.
   colorMode: {
-    preference: 'light',
+    preference: 'system',
     fallback: 'light'
   },
 
@@ -47,7 +47,7 @@ export default defineNuxtConfig({
         'lucide:sparkles', 'lucide:triangle-alert', 'lucide:users', 'lucide:menu', 'lucide:x', 'lucide:chevron-down',
         'lucide:pencil-ruler', 'lucide:code', 'lucide:shield-alert', 'lucide:rocket', 'lucide:list-checks', 'lucide:calendar-range',
         'lucide:badge-check', 'lucide:store', 'lucide:building', 'lucide:building-2', 'lucide:folder-kanban', 'lucide:zoom-in', 'lucide:clock-alert', 'lucide:circle-alert',
-        'lucide:circle-dashed', 'lucide:mic', 'lucide:arrow-right'
+        'lucide:circle-dashed', 'lucide:mic', 'lucide:arrow-right', 'lucide:sun', 'lucide:moon'
       ],
       sizeLimitKb: 256
     }

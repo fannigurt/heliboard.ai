@@ -57,7 +57,7 @@ const totalLate = computed(() => lanes.reduce((s, l) => s + weeksLate(l), 0))
                 v-for="(s, i) in stages"
                 :key="s.name"
                 class="absolute inset-y-0 flex items-center rounded-md px-2 text-[12px] font-medium"
-                :class="i % 2 ? 'bg-heli-100 text-heli-800' : 'bg-heli-50 text-heli-800 ring ring-inset ring-heli-200'"
+                :class="i % 2 ? 'bg-heli-100 dark:bg-heli-900/50 text-heli-800 dark:text-heli-200' : 'bg-heli-50 dark:bg-heli-950/40 text-heli-800 dark:text-heli-200 ring ring-inset ring-heli-200 dark:ring-heli-800'"
                 :style="{ left: pct(s.from), width: `calc(${pct(s.to - s.from)} - 3px)` }"
               >
                 {{ s.name }}
@@ -83,23 +83,23 @@ const totalLate = computed(() => lanes.reduce((s, l) => s + weeksLate(l), 0))
               </div>
               <template v-if="mode === 'without'">
                 <div
-                  class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-rag-red-200"
+                  class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-rag-red-200 dark:bg-rag-red-900/60"
                   :style="{ left: pct(l.needed), width: pct(l.asked - l.needed) }"
                 />
-                <span class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink-950 bg-default" :style="{ left: pct(l.needed) }" :title="`Needed: ${l.need}`" />
+                <span class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-strong bg-default" :style="{ left: pct(l.needed) }" :title="`Needed: ${l.need}`" />
                 <span class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rag-red-500" :style="{ left: pct(l.asked) }" title="First asked" />
-                <span class="absolute -top-0.5 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-rag-red-600" :style="{ left: pct((l.needed + l.asked) / 2) }">
+                <span class="absolute -top-0.5 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-rag-red-600 dark:text-rag-red-400" :style="{ left: pct((l.needed + l.asked) / 2) }">
                   {{ weeksLate(l) }} wk late
                 </span>
               </template>
               <template v-else>
                 <div
-                  class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-heli-200"
+                  class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-heli-200 dark:bg-heli-800/70"
                   :style="{ left: pct(l.ahead), width: pct(l.needed - l.ahead) }"
                 />
                 <span class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-heli-500" :style="{ left: pct(l.ahead) }" title="Booked by Heliboard" />
-                <span class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink-950 bg-default" :style="{ left: pct(l.needed) }" :title="`Needed: ${l.need}`" />
-                <span class="absolute -top-0.5 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-heli-700" :style="{ left: pct((l.ahead + l.needed) / 2) }">
+                <span class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-strong bg-default" :style="{ left: pct(l.needed) }" :title="`Needed: ${l.need}`" />
+                <span class="absolute -top-0.5 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-heli-700 dark:text-heli-300" :style="{ left: pct((l.ahead + l.needed) / 2) }">
                   booked {{ Math.round((l.needed - l.ahead) * 4.3) }} wk ahead
                 </span>
               </template>
@@ -110,7 +110,7 @@ const totalLate = computed(() => lanes.reduce((s, l) => s + weeksLate(l), 0))
     </div>
 
     <div class="mt-4 flex flex-wrap gap-4 text-[12.5px] text-muted">
-      <span class="inline-flex items-center gap-1.5"><i class="size-3 rounded-full border-2 border-ink-950" />When the team is needed</span>
+      <span class="inline-flex items-center gap-1.5"><i class="size-3 rounded-full border-2 border-strong" />When the team is needed</span>
       <span v-if="mode === 'without'" class="inline-flex items-center gap-1.5"><i class="size-3 rounded-full bg-rag-red-500" />When someone first asked</span>
       <span v-else class="inline-flex items-center gap-1.5"><i class="size-3 rounded-full bg-heli-500" />Request sent by Heliboard</span>
     </div>

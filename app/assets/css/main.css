@@ -75,6 +75,8 @@
   /* "No report" cell and selected-cell outline */
   --color-noreport: #c3cbc6;
   --color-selected: #c98a00;
+  /* Strongest contrast ink: outlines, "this week", needed-by markers */
+  --color-strong: #0c0d0d;
 }
 
 :root {
@@ -88,6 +90,29 @@
   --ui-border: var(--color-ink-200);
   --ui-border-muted: var(--color-ink-200);
   --ui-border-accented: var(--color-ink-300);
+}
+
+/* Dark mode: deep green-black ground, soft white ink, the same RAG colors */
+.dark {
+  --ui-bg: #0a0c0b;
+  --ui-bg-muted: #0f1211;
+  --ui-bg-elevated: #161a18;
+  --ui-bg-accented: #1f2422;
+  --ui-bg-inverted: #f1f4f2;
+  --ui-text: #d9dedb;
+  --ui-text-highlighted: #f6f8f7;
+  --ui-text-toned: #b4bcb7;
+  --ui-text-muted: #98a29c;
+  --ui-text-dimmed: #707a75;
+  --ui-text-inverted: #0a0c0b;
+  --ui-border: #232926;
+  --ui-border-muted: #1c211f;
+  --ui-border-accented: #333b37;
+  --color-gdeep: #45d184;
+  --color-noreport: #3d4541;
+  --color-strong: #eef2f0;
+  --color-selected: #ffc533;
+  color-scheme: dark;
 }
 
 html {
@@ -109,5 +134,5 @@ h1, h2, h3, h4 {
 }
 
 @keyframes cell-pulse {
-  50% { box-shadow: 0 0 0 3px rgb(12 13 13 / 0.18); }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-strong) 22%, transparent); }
 }

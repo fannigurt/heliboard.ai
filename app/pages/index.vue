@@ -46,7 +46,7 @@ const sizeTabs = [
 ]
 
 const heatClass: Record<string, string> = {
-  g: 'bg-heli-100 text-heli-800', a: 'bg-rag-amber-100 text-rag-amber-700', r: 'bg-rag-red-500 text-white', p: 'bg-elevated text-dimmed', n: '', e: ''
+  g: 'bg-heli-100 dark:bg-heli-900/50 text-heli-800 dark:text-heli-200', a: 'bg-rag-amber-100 dark:bg-rag-amber-900/50 text-rag-amber-700 dark:text-rag-amber-300', r: 'bg-rag-red-500 text-white', p: 'bg-elevated text-dimmed', n: '', e: ''
 }
 const departmentCards = departments.map(d => ({ ...d, quarters: quarterLoad(d) }))
 
@@ -335,7 +335,7 @@ const sectionTitle = 'text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-
               v-for="logo in g.logos"
               :key="logo.alt"
               role="listitem"
-              :ui="{ root: 'bg-white rounded-xl', body: 'flex h-16 items-center justify-center p-3 sm:p-3' }"
+              :ui="{ root: 'bg-white dark:bg-[#e8ece9] dark:ring-0 rounded-xl', body: 'flex h-16 items-center justify-center p-3 sm:p-3' }"
             >
               <img :src="logo.src" :alt="logo.alt" :title="logo.alt" class="object-contain" :class="logo.class ?? 'max-h-8 max-w-[78%]'" loading="lazy">
             </UCard>

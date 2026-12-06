@@ -5,7 +5,7 @@ const sent = ref(false)
 
 <template>
   <FragFrame label="New request / Security" zoom="AI draft">
-    <div class="flex items-center gap-2 text-[12.5px] text-ai-700">
+    <div class="flex items-center gap-2 text-[12.5px] text-ai-700 dark:text-ai-300">
       <UIcon name="i-lucide-sparkles" class="size-4" />
       Drafted from week 49 report: "build starts Jan 4"
     </div>

@@ -26,7 +26,7 @@ const done = checks.filter(c => c.state === 'done').length
         <UIcon
           :name="c.state === 'done' ? 'i-lucide-circle-check' : c.state === 'late' ? 'i-lucide-circle-alert' : 'i-lucide-circle-dashed'"
           class="size-5 shrink-0"
-          :class="c.state === 'done' ? 'text-heli-600' : c.state === 'late' ? 'text-rag-amber-600' : 'text-dimmed'"
+          :class="c.state === 'done' ? 'text-heli-600 dark:text-heli-400' : c.state === 'late' ? 'text-rag-amber-600 dark:text-rag-amber-400' : 'text-dimmed'"
         />
         <div class="min-w-0 flex-1">
           <div class="truncate text-[13.5px] font-medium">

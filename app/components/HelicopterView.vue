@@ -231,7 +231,7 @@ const legends: Record<Lens, { label: string, class: string }[]> = {
     { label: 'Stopped', class: 'bg-rag-red-500' },
     { label: 'No report', class: 'bg-noreport' },
     { label: 'Planned', class: 'shadow-[inset_0_0_0_1px_var(--color-noreport)]' },
-    { label: 'This week', class: 'shadow-[0_0_0_1.5px_var(--color-ink-950)]' }
+    { label: 'This week', class: 'shadow-[0_0_0_1.5px_var(--color-strong)]' }
   ],
   teams: [
     { label: 'Fits capacity', class: 'bg-heli-500' },
@@ -374,10 +374,10 @@ onMounted(scrollToStart)
                   v-for="(cell, i) in row.cells"
                   :key="i"
                   type="button"
-                  class="aspect-square min-h-[9px] cursor-pointer rounded-[3px] outline-offset-1 hover:outline-2 hover:outline-ink-950 focus-visible:outline-3 focus-visible:outline-selected"
+                  class="aspect-square min-h-[9px] cursor-pointer rounded-[3px] outline-offset-1 hover:outline-2 hover:outline-strong focus-visible:outline-3 focus-visible:outline-selected"
                   :class="[
                     cellClass[cell.state],
-                    { 'cell-now shadow-[0_0_0_1.5px_var(--color-ink-950)]': cell.now },
+                    { 'cell-now shadow-[0_0_0_1.5px_var(--color-strong)]': cell.now },
                     { 'outline-2 outline-selected': cell.key === selected.key && cell.state !== 'e' }
                   ]"
                   :tabindex="cell.state === 'e' ? -1 : undefined"
@@ -430,7 +430,7 @@ onMounted(scrollToStart)
           icon="i-lucide-sparkles"
           title="AI suggestion"
           :description="detail.text"
-          :ui="{ root: 'bg-ai-50 ring-[#f3dc8a] items-start', title: 'text-ai-700 text-[12.5px] font-semibold', icon: 'text-ai-700 size-4', description: 'text-default text-sm' }"
+          :ui="{ root: 'bg-ai-50 dark:bg-ai-950/40 ring-[#f3dc8a] dark:ring-ai-800 items-start', title: 'text-ai-700 dark:text-ai-300 text-[12.5px] font-semibold', icon: 'text-ai-700 dark:text-ai-300 size-4', description: 'text-default text-sm' }"
         />
         <div class="flex flex-col gap-2">
           <UButton

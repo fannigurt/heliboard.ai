@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: set this to true or false
+  vue-demi: set this to true or false
+minimumReleaseAgeExclude:
+  - '@vue/language-core@3.4.0'
+  - vue-tsc@3.4.0

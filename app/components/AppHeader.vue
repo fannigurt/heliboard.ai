@@ -20,6 +20,7 @@ const items: NavigationMenuItem[] = [
     <UNavigationMenu :items="items" variant="link" color="neutral" :highlight="false" />
 
     <template #right>
+      <UColorModeButton />
       <UButton label="Request early access" to="#access" class="hidden sm:inline-flex" />
     </template>
 

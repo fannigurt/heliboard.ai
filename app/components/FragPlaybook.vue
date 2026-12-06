@@ -22,7 +22,7 @@ const current = 2
         v-for="(s, i) in stages"
         :key="s.name"
         class="rounded-xl border p-3"
-        :class="i === current ? 'border-ink-950 bg-default shadow-sm' : 'border-default bg-elevated/40'"
+        :class="i === current ? 'border-strong bg-default shadow-sm' : 'border-default bg-elevated/40'"
       >
         <div class="flex items-baseline justify-between gap-2">
           <b class="text-[13.5px] font-semibold">{{ s.name }}</b>

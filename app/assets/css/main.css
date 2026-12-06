@@ -75,6 +75,8 @@
   /* "No report" cell and selected-cell outline */
   --color-noreport: #c3cbc6;
   --color-selected: #c98a00;
+  /* Strongest line color: "this week" ring, "needed" markers, current stage. Flips to near-white in dark mode. */
+  --color-strong: #0c0d0d;
 }
 
 :root {
@@ -88,6 +90,30 @@
   --ui-border: var(--color-ink-200);
   --ui-border-muted: var(--color-ink-200);
   --ui-border-accented: var(--color-ink-300);
+}
+
+/* Dark mode: near-black green-gray ground, same RAG colors, softer ink. */
+.dark {
+  --ui-text: #e3e6e4;
+  --ui-text-highlighted: #f5f6f5;
+  --ui-text-toned: #c3cbc6;
+  --ui-text-muted: #a1a8a4;
+  --ui-text-dimmed: #7f8682;
+  --ui-text-inverted: var(--color-ink-950);
+  --ui-bg: #0c0d0d;
+  --ui-bg-muted: #121514;
+  --ui-bg-elevated: #1a1e1c;
+  --ui-bg-accented: #282d2a;
+  --ui-bg-inverted: #f5f6f5;
+  --ui-border: #232826;
+  --ui-border-muted: #232826;
+  --ui-border-accented: #343a37;
+  --ui-border-inverted: #f5f6f5;
+
+  --color-gdeep: #45d184;
+  --color-noreport: #3d4441;
+  --color-selected: #ffc533;
+  --color-strong: #f5f6f5;
 }
 
 html {
@@ -109,5 +135,5 @@ h1, h2, h3, h4 {
 }
 
 @keyframes cell-pulse {
-  50% { box-shadow: 0 0 0 3px rgb(12 13 13 / 0.18); }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-strong) 18%, transparent); }
 }

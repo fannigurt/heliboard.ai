@@ -16,7 +16,7 @@ const edits = [
       <span class="text-[12.5px] text-muted">41 good · 5 blockers · 1 stopped</span>
     </div>
     <div class="mt-3 grid grid-cols-[repeat(47,minmax(0,1fr))] gap-0.5" aria-label="Weekly report colors for 47 weeks">
-      <i v-for="(w, i) in weeks" :key="i" class="aspect-square rounded-[2px]" :class="[cls[w], i === 46 ? 'ring-2 ring-ink-950 ring-offset-1' : '']" />
+      <i v-for="(w, i) in weeks" :key="i" class="aspect-square rounded-[2px]" :class="[cls[w], i === 46 ? 'ring-2 ring-strong ring-offset-1 ring-offset-(color:--ui-bg)' : '']" />
     </div>
     <ul class="mt-4 grid gap-2.5 border-t border-default pt-3">
       <li v-for="e in edits" :key="e.when" class="flex items-start gap-2.5 text-[13px]">

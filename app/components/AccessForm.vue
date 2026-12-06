@@ -8,12 +8,20 @@ interface State {
   projects: string
 }
 
-const state = reactive<State>({ name: '', email: '', company: '', projects: '1 to 5' })
+const empty = (): State => ({ name: '', email: '', company: '', projects: '1 to 5' })
+const state = reactive<State>(empty())
+const form = useTemplateRef('form')
 const website = ref('') // honeypot, hidden from people
 const sending = ref(false)
 const sent = ref(false)
 const projectOptions = ['1 to 5', '6 to 20', '21 to 50', 'More than 50']
 const toast = useToast()
+
+// After a successful send the fields are emptied, so no visitor data stays in the page.
+// Typing again turns the "Request sent" button back into a normal submit button.
+watch(state, () => {
+  if (sent.value) sent.value = false
+})
 
 function validate(s: State): FormError[] {
   const errors: FormError[] = []
@@ -26,9 +34,14 @@ async function onSubmit(event: FormSubmitEvent<State>) {
   sending.value = true
   try {
     await $fetch('/api/access', { method: 'POST', body: { ...event.data, website: website.value } })
+    const name = event.data.name.trim()
+    Object.assign(state, empty())
+    website.value = ''
+    form.value?.clear()
+    await nextTick()
     sent.value = true
     toast.add({
-      title: `Thanks, ${event.data.name.trim()}`,
+      title: `Thanks, ${name}`,
       description: 'We got your request and will be in touch soon.',
       icon: 'i-lucide-check',
       color: 'success'
@@ -48,7 +61,7 @@ async function onSubmit(event: FormSubmitEvent<State>) {
 </script>
 
 <template>
-  <UForm :state="state" :validate="validate" class="flex flex-col gap-3" @submit="onSubmit">
+  <UForm ref="form" :state="state" :validate="validate" class="flex flex-col gap-3" @submit="onSubmit">
     <div class="grid gap-3 sm:grid-cols-2">
       <UFormField label="Name" name="name" required :ui="{ label: 'font-semibold' }">
         <UInput v-model="state.name" autocomplete="name" size="xl" class="w-full" />

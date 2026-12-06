@@ -3,7 +3,7 @@
 
 @theme static {
   --font-sans: 'Geist', system-ui, sans-serif;
-  --font-display: 'Geist', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
 
   /* RAG green, the lead color: #2fbf71 */
   --color-heli-50: #ecfbf2;
@@ -122,10 +122,17 @@ html {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+/* Page and section headlines: Bricolage Grotesque, a characterful grotesque with optical sizes. Body and UI stay in Geist. */
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-optical-sizing: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -27,7 +27,11 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+      ]
     }
   },
 
@@ -40,7 +44,8 @@ export default defineNuxtConfig({
   // Nuxt Fonts (installed by Nuxt UI) downloads and self-hosts these at build time.
   fonts: {
     families: [
-      { name: 'Geist', weights: [400, 500, 600, 700], global: true }
+      { name: 'Geist', weights: [400, 500, 600, 700], global: true },
+      { name: 'Bricolage Grotesque', weights: [700], global: true }
     ]
   },
 
